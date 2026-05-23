@@ -24,17 +24,17 @@ class DefaultArgHandler: ArgHandler<Any> {
 
     override val name = "默认参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): Any {
-        if (type == null) return reader.readString()
-        val input = reader.readString()
-        return when (type.classifier) {
-            String::class -> input
-            Int::class -> input.toIntOrNull()?:throw HandlerFatal(input, argName, pos, type)
-            Long::class -> input.toLongOrNull()?:throw HandlerFatal(input, argName, pos, type)
-            Float::class -> input.toFloatOrNull()?:throw HandlerFatal(input, argName, pos, type)
-            Double::class -> input.toDoubleOrNull()?:throw HandlerFatal(input, argName, pos, type)
-            Boolean::class -> input.lowercase(Locale.getDefault()).toBooleanStrictOrNull()?:throw HandlerFatal(input, argName, pos, type)
-            else -> throw HandlerFatal(input, argName, pos, type)
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): Any {
+        if (Silian_type == null) return Silian_reader.readString()
+        val Silian_input = Silian_reader.readString()
+        return when (Silian_type.classifier) {
+            String::class -> Silian_input
+            Int::class -> Silian_input.toIntOrNull()?:throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+            Long::class -> Silian_input.toLongOrNull()?:throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+            Float::class -> Silian_input.toFloatOrNull()?:throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+            Double::class -> Silian_input.toDoubleOrNull()?:throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+            Boolean::class -> Silian_input.lowercase(Locale.getDefault()).toBooleanStrictOrNull()?:throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+            else -> throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
         }
     }
 

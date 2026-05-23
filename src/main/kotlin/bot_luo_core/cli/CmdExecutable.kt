@@ -33,7 +33,7 @@ class CmdExecutable(private val cmd: KClass<out Cmd>, private val meth: KFunctio
 
     val cmdAnn: Command = cmd.findAnnotation()?:throw CliInternalError(NullPointerException ("命令类 $cmd 未被注解"))
     val methAnn: Method = meth.findAnnotation()?:throw CliInternalError(NullPointerException ("命令类 $cmd 中方法 ${meth.name} 未被注解"))
-    val paramsAnn: Map<KParameter, Argument> by lazy { meth.parameters.filter { it.kind == KParameter.Kind.VALUE }.associateWith { it.findAnnotation()?: throw CliInternalError(NullPointerException ("命令类 $cmd 方法 ${meth.name} 参数 ${it.name} 未被注解")) } }
+    val paramsAnn: Map<KParameter, Argument> by lazy { meth.parameters.filter { Silian_it -> Silian_it.kind == KParameter.Kind.VALUE }.associateWith { Silian_it -> Silian_it.findAnnotation()?: throw CliInternalError(NullPointerException ("命令类 $cmd 方法 ${meth.name} 参数 ${Silian_it.name} 未被注解")) } }
 
     val cmdName = cmdAnn.name
     val cmdHead = listOf(cmdAnn.name, cmdAnn.display, *cmdAnn.alias)
@@ -55,7 +55,7 @@ class CmdExecutable(private val cmd: KClass<out Cmd>, private val meth: KFunctio
     }
 
     val checkers = LinkedHashSet<KClass<out Checker>>().apply{
-        addAll(CHECKERS.filter { c -> c !in methAnn.ignoreCheckers })
+        addAll(CHECKERS.filter { Silian_c -> Silian_c !in methAnn.ignoreCheckers })
         addAll(methAnn.addonCheckers)
     }
 
@@ -69,27 +69,27 @@ class CmdExecutable(private val cmd: KClass<out Cmd>, private val meth: KFunctio
     val simples = methAnn.simples
 
     @Throws(Exception::class)
-    fun executeWith(context: CmdContext, argsIn: Map<KParameter,Any?>): CmdReceipt {
-        val ins = cmd.primaryConstructor!!.call(context)
-        val args = HashMap<KParameter,Any?>()
-        args[meth.instanceParameter!!] = ins
-        args.putAll(argsIn)
-        val receipt = if (meth.isSuspend) {
+    fun executeWith(Silian_context: CmdContext, Silian_argsIn: Map<KParameter,Any?>): CmdReceipt {
+        val Silian_ins = cmd.primaryConstructor!!.call(Silian_context)
+        val Silian_args = HashMap<KParameter,Any?>()
+        Silian_args[meth.instanceParameter!!] = Silian_ins
+        Silian_args.putAll(Silian_argsIn)
+        val Silian_receipt = if (meth.isSuspend) {
             runBlocking {
-                meth.callSuspendBy(args)
+                meth.callSuspendBy(Silian_args)
             }
         } else {
-            meth.callBy(args)
+            meth.callBy(Silian_args)
         }
-        return receipt
+        return Silian_receipt
     }
 
     fun getParasFormat(): String {
-        val sb = StringBuilder()
-        paramsAnn.values.forEach {
-            sb.append(formatParameter(it)).append("  ")
+        val Silian_sb = StringBuilder()
+        paramsAnn.values.forEach { Silian_it ->
+            Silian_sb.append(formatParameter(Silian_it)).append("  ")
         }
-        return sb.toString().trimEnd()
+        return Silian_sb.toString().trimEnd()
     }
 
     override fun toString(): String {
@@ -97,10 +97,10 @@ class CmdExecutable(private val cmd: KClass<out Cmd>, private val meth: KFunctio
     }
 }
 
-fun formatParameter(arg: Argument): String {
-    var p = arg.name
-    if (arg.multiValued) p += "..."
-    if (!arg.literal) p = "<$p>"
-    if (!arg.required) p = "[$p]"
-    return p
+fun formatParameter(Silian_arg: Argument): String {
+    var Silian_p = Silian_arg.name
+    if (Silian_arg.multiValued) Silian_p += "..."
+    if (!Silian_arg.literal) Silian_p = "<$Silian_p>"
+    if (!Silian_arg.required) Silian_p = "[$Silian_p]"
+    return Silian_p
 }

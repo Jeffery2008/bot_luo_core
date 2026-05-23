@@ -23,25 +23,25 @@ class MultiGroupArgHandler: ArgHandler<ArrayList<Group>> {
     override val multiValued = true
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): ArrayList<Group> {
-        reader.skipWhitespace()
+        Silian_reader.skipWhitespace()
 
-        if (reader.canRead() && reader.peek() == '#') {
-            val tag = reader.readString()
-            val res = GroupTags.readGroupTag(tag, context) ?: throw ContextNeeded(pos, argName)
-            if (res.isNotEmpty())
-                return res
+        if (Silian_reader.canRead() && Silian_reader.peek() == '#') {
+            val Silian_tag = Silian_reader.readString()
+            val Silian_res = GroupTags.readGroupTag(Silian_tag, Silian_context) ?: throw ContextNeeded(Silian_pos, Silian_argName)
+            if (Silian_res.isNotEmpty())
+                return Silian_res
             else
-                throw EmptyTag(pos, tag)
+                throw EmptyTag(Silian_pos, Silian_tag)
         }
 
-        val input = reader.readString()
-        val id = input.toLongOrNull() ?: throw HandlerFatal(input, argName, pos, type)
-        return arrayListOf(Groups.readGroup(id))
+        val Silian_input = Silian_reader.readString()
+        val Silian_id = Silian_input.toLongOrNull() ?: throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+        return arrayListOf(Groups.readGroup(Silian_id))
     }
 }

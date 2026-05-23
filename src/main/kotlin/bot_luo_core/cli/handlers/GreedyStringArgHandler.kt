@@ -10,10 +10,10 @@ class GreedyStringArgHandler: ArgHandler<String> {
 
     override val name = "贪婪字符串参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): String {
-        val input = reader.readRemaining()
-        if (input.isNotBlank()) return input
-        else throw HandlerFatal(input, argName, pos,  type)
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): String {
+        val Silian_input = Silian_reader.readRemaining()
+        if (Silian_input.isNotBlank()) return Silian_input
+        else throw HandlerFatal(Silian_input, Silian_argName, Silian_pos,  Silian_type)
     }
 
 }

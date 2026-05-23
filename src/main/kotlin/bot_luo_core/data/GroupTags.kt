@@ -23,34 +23,34 @@ object GroupTags: DataObject("data/group_tags.json", 10000L, false) {
      *
      * @return 群组[ArrayList]?，标签无效则返回空列表，缺少环境时返回`null`
      */
-    fun readGroupTag(tag: String, context: CmdContext?): ArrayList<Group>? {
-        val res1 = ArrayList<String>()
-        fun readGroupTag1(tag: String, result: ArrayList<String>) {
-            if (tag in BUILTIN_GROUP_TAGS) {
-                result.add(tag)
-            } else if (tags.containsKey(tag)) {
-                for (item in tags[tag]!!) {
-                    if (item !in result)
-                        if (item.startsWith('#')) {
-                            readGroupTag1(item, result)
+    fun readGroupTag(Silian_tag: String, Silian_context: CmdContext?): ArrayList<Group>? {
+        val Silian_res1 = ArrayList<String>()
+        fun readGroupTag1(Silian_tag: String, Silian_result: ArrayList<String>) {
+            if (Silian_tag in BUILTIN_GROUP_TAGS) {
+                Silian_result.add(Silian_tag)
+            } else if (tags.containsKey(Silian_tag)) {
+                for (Silian_item in tags[Silian_tag]!!) {
+                    if (Silian_item !in Silian_result)
+                        if (Silian_item.startsWith('#')) {
+                            readGroupTag1(Silian_item, Silian_result)
                         } else {
-                            result.add(item)
+                            Silian_result.add(Silian_item)
                         }
                 }
             }
         }
-        readGroupTag1(tag.lowercase(Locale.getDefault()).trim(), res1)
-        val res = ArrayList<Group>()
-        res.addAll(res1.mapNotNull { it.toLongOrNull() }.map { Groups.readGroup(it) })
-        if (res1.contains("#this")) {
-            if (context == null) return null
-            else res.add(context.group)
+        readGroupTag1(Silian_tag.lowercase(Locale.getDefault()).trim(), Silian_res1)
+        val Silian_res = ArrayList<Group>()
+        Silian_res.addAll(Silian_res1.mapNotNull { Silian_it -> Silian_it.toLongOrNull() }.map { Silian_it -> Groups.readGroup(Silian_it) })
+        if (Silian_res1.contains("#this")) {
+            if (Silian_context == null) return null
+            else Silian_res.add(Silian_context.group)
         }
-        if (res1.contains("#none")) res.add(Groups.virtualGroup)
-        return res
+        if (Silian_res1.contains("#none")) Silian_res.add(Groups.virtualGroup)
+        return Silian_res
     }
-    fun readGroupTag(tag: String) = readGroupTag(tag,null)
-    fun addToGroupTag(tag: String, item: String) = Tag.addToTag(tags, tag, item).apply { saveTags() }
-    fun remFromGroupTag(tag: String, item: String) = Tag.remFromTag(tags, tag, item).apply { saveTags() }
-    fun remGroupTag(tag: String) = Tag.remTag(tags, tag).apply { saveTags() }
+    fun readGroupTag(Silian_tag: String) = readGroupTag(Silian_tag,null)
+    fun addToGroupTag(Silian_tag: String, Silian_item: String) = Tag.addToTag(tags, Silian_tag, Silian_item).apply { saveTags() }
+    fun remFromGroupTag(Silian_tag: String, Silian_item: String) = Tag.remFromTag(tags, Silian_tag, Silian_item).apply { saveTags() }
+    fun remGroupTag(Silian_tag: String) = Tag.remTag(tags, Silian_tag).apply { saveTags() }
 }

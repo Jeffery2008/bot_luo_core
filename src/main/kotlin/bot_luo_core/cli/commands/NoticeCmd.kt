@@ -34,25 +34,25 @@ class NoticeCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "add-ex", alias = ["", "add", "a"], pmsLevel = CmdPermissionLevel.OP, order = 0)
     suspend fun add(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        user: User,
+        Silian_user: User,
         @Argument(name = "限定群组", multiValued = true, handler = MultiGroupArgHandler::class)
-        groups: ArrayList<Group>,
+        Silian_groups: ArrayList<Group>,
         @Argument(name = "消息", handler = GreedyMessageArgHandler::class)
-        msg: MessageChain
+        Silian_msg: MessageChain
     ): CmdReceipt {
         withLockedAccessing(Notice) {
-            msg.downloadResource()
-            val list = Notice[user.id] ?: ArrayList()
-            list.add(
+            Silian_msg.downloadResource()
+            val Silian_list = Notice[Silian_user.id] ?: ArrayList()
+            Silian_list.add(
                 NoticeData(
                     context.user.id,
                     context.user.name,
-                    msg.serializeToMiraiCode(),
+                    Silian_msg.serializeToMiraiCode(),
                     context.time,
-                    groups.map { it.id }.toSet()
+                    Silian_groups.map { Silian_it -> Silian_it.id }.toSet()
                 )
             )
-            Notice[user.id] = list
+            Notice[Silian_user.id] = Silian_list
         }
         context.sendMessageWithLog(context.atOrEmpty + "已添加")
         return SUCCESS
@@ -61,40 +61,40 @@ class NoticeCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "", alias = ["add", "a"], pmsLevel = CmdPermissionLevel.HIGH, order = 1)
     suspend fun add(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        user: User,
+        Silian_user: User,
         @Argument(name = "消息", handler = GreedyMessageArgHandler::class)
-        msg: MessageChain
-    ): CmdReceipt = add(user, arrayListOf(context.group), msg)
+        Silian_msg: MessageChain
+    ): CmdReceipt = add(Silian_user, arrayListOf(context.group), Silian_msg)
 
     /*  ========================  list  ========================  */
 
     @Method(name = "list", alias = ["l"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun list(): CmdReceipt {
-        val table = TableBuilder(4)
-        table.th("提醒列表 ——").br()
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("提醒列表 ——").br()
         withLockedAccessing(Notice) {
-            for (id in Notice.element.keys()) {
-                table.tr(id).td("${Notice[id]?.size}个提醒")
+            for (Silian_id in Notice.element.keys()) {
+                Silian_table.tr(Silian_id).td("${Notice[Silian_id]?.size}个提醒")
             }
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
     @Method(name = "list", alias = ["l"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun list(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        user: User
+        Silian_user: User
     ): CmdReceipt {
-        val table = TableBuilder(4)
-        table.th("提醒列表 —— ${user.name}(${user.id})").br()
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("提醒列表 —— ${Silian_user.name}(${Silian_user.id})").br()
         withLockedAccessing(Notice) {
-            val list = Notice[user.id] ?: ArrayList()
-            for (n in list) {
-                table.tr(n.fromName.limitMid(20) + "(${n.fromId})").td(n.message.miraiCodeContent.limitMid(40))
+            val Silian_list = Notice[Silian_user.id] ?: ArrayList()
+            for (Silian_n in Silian_list) {
+                Silian_table.tr(Silian_n.fromName.limitMid(20) + "(${Silian_n.fromId})").td(Silian_n.message.miraiCodeContent.limitMid(40))
             }
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 

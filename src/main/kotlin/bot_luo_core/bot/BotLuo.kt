@@ -55,14 +55,14 @@ object BotLuo {
      * 登录所有`bot.json`中的账号并建立群组关系，只能调用一次
      */
     suspend fun loginAll() {
-        val accounts = JsonWorker.readJson<ArrayList<BotAccount>>(FILE_PATH)?: throw Exception("文件不存在 $FILE_PATH")
-        for (a in accounts) {
-            if (a.working == false) continue
-            val bot = BotFactory.newBot(a.id,a.psw) {
-                a.device?.let { fileBasedDeviceInfo("data/$it") }
+        val Silian_accounts = JsonWorker.readJson<ArrayList<BotAccount>>(FILE_PATH)?: throw Exception("文件不存在 $FILE_PATH")
+        for (Silian_a in Silian_accounts) {
+            if (Silian_a.working == false) continue
+            val Silian_bot = BotFactory.newBot(Silian_a.id,Silian_a.psw) {
+                Silian_a.device?.let { Silian_it -> fileBasedDeviceInfo("data/$Silian_it") }
                 protocol = BotConfiguration.MiraiProtocol.ANDROID_PAD
             }
-            bot.login()
+            Silian_bot.login()
         }
 
         buildGroupMap()
@@ -108,7 +108,7 @@ object BotLuo {
         GlobalEventChannel.subscribeAlways<MessageEvent>(priority = EventPriority.NORMAL) {
             if (this.sender is AnonymousMember) return@subscribeAlways
             if (this is MessageSyncEvent) return@subscribeAlways
-            if (bots.find { it.id == this.sender.id } != null) return@subscribeAlways
+            if (bots.find { Silian_it -> Silian_it.id == this.sender.id } != null) return@subscribeAlways
             if (this is GroupAwareMessageEvent && !bot.isMainBotOf(this.group.id)) return@subscribeAlways
             CmdHandler.call(this)
             if (this.isIntercepted) Logger.log(this, Level.INFO) else Logger.log(this, Level.DEBUG)
@@ -136,19 +136,19 @@ object BotLuo {
      */
     private fun buildGroupMap() {
         groupMap.clear()
-        for (bot in bots) {
-            if (!bot.isOnline) continue
-            for (g in bot.groups) {
-                if (groupMap[g.id] == null)
-                    groupMap[g.id] = arrayListOf(bot)
+        for (Silian_bot in bots) {
+            if (!Silian_bot.isOnline) continue
+            for (Silian_g in Silian_bot.groups) {
+                if (groupMap[Silian_g.id] == null)
+                    groupMap[Silian_g.id] = arrayListOf(Silian_bot)
                 else {
-                    groupMap[g.id]!!.add(bot)
+                    groupMap[Silian_g.id]!!.add(Silian_bot)
                 }
             }
         }
-        for ((g,b) in groupMap) {
-            b.sortBy { it.getGroup(g)!!.botPermission }
-            b.reverse()
+        for ((Silian_g,Silian_b) in groupMap) {
+            Silian_b.sortBy { Silian_it -> Silian_it.getGroup(Silian_g)!!.botPermission }
+            Silian_b.reverse()
         }
     }
 
@@ -157,12 +157,12 @@ object BotLuo {
      *
      * 只有主Bot负责接收该群的事件，避免重复处理
      */
-    fun Bot.isMainBotOf(groupId: Long) = this == groupMap[groupId]?.get(0)
+    fun Bot.isMainBotOf(Silian_groupId: Long) = this == groupMap[Silian_groupId]?.get(0)
 
     /**
      * ## 获取群组主Bot
      */
-    fun getMainBot(id: Long): Bot? = groupMap[id]?.get(0)
+    fun getMainBot(Silian_id: Long): Bot? = groupMap[Silian_id]?.get(0)
 
     /**
      * ## 通过群号获取[mirai群组][Group]
@@ -171,8 +171,8 @@ object BotLuo {
      *
      * @return mirai群组，失败返回null
      */
-    fun findGroupOrNull(id: Long): Group? {
-        for (b in bots) b.getGroup(id)?.let { return it }
+    fun findGroupOrNull(Silian_id: Long): Group? {
+        for (Silian_b in bots) Silian_b.getGroup(Silian_id)?.let { Silian_it -> return Silian_it }
         return null
     }
 
@@ -183,9 +183,9 @@ object BotLuo {
      *
      * @return mirai用户，失败返回null
      */
-    fun findUserOrNull(id: Long): User? {
-        for (b in bots) b.getFriend(id)?.let { return it }
-        for (b in bots) b.getStranger(id)?.let { return it }
+    fun findUserOrNull(Silian_id: Long): User? {
+        for (Silian_b in bots) Silian_b.getFriend(Silian_id)?.let { Silian_it -> return Silian_it }
+        for (Silian_b in bots) Silian_b.getStranger(Silian_id)?.let { Silian_it -> return Silian_it }
         return null
     }
 
@@ -196,7 +196,7 @@ object BotLuo {
      *
      * [contact]的type需为[BotContactType.Single]或[BotContactType.Group]
      */
-    fun getMiraiContact(contact: BotContact): Contact? { with(contact) {
+    fun getMiraiContact(Silian_contact: BotContact): Contact? { with(Silian_contact) {
         if (bot == null) bot = getContactableBots(this).randomOrNull()
         return when (contactType) {
             BotContactType.Group -> bot?.getGroup(id)
@@ -207,17 +207,17 @@ object BotLuo {
     /**
      * ## 根据[bot联系对象][BotContact]获取可联系bot列表
      */
-    fun getContactableBots(contact: BotContact): List<Bot> { with(contact) {
+    fun getContactableBots(Silian_contact: BotContact): List<Bot> { with(Silian_contact) {
         return when (contactType) {
-            BotContactType.Group -> bots.filter { it.getGroup(contact.id)?.isBotMuted?.not() ?: false }
-            BotContactType.Single -> bots.filter { it.containsFriend(id) || it.strangers.contains(id) }
+            BotContactType.Group -> bots.filter { Silian_it -> Silian_it.getGroup(Silian_contact.id)?.isBotMuted?.not() ?: false }
+            BotContactType.Single -> bots.filter { Silian_it -> Silian_it.containsFriend(id) || Silian_it.strangers.contains(id) }
         }
     } }
 
     /**
      * ## 根据id获取bot，可能返回`null`
      */
-    fun getBotOrNull(id: Long): Bot? = bots.firstOrNull{ it.id == id }
+    fun getBotOrNull(Silian_id: Long): Bot? = bots.firstOrNull{ Silian_it -> Silian_it.id == Silian_id }
 
     /**
      * ## 捕获下一条相同环境相同用户的消息
@@ -227,31 +227,31 @@ object BotLuo {
      * @param filter 过滤消息直到获取到符合要求的消息（返回`true`）
      */
     @Throws(TimeoutCancellationException::class)
-    suspend fun catchNextMessage(userId: Long, groupId: Long, timeoutMillis: Long = -1L, filter: (msg: MessageChain)->Boolean = {true}): MessageChain {
-        return syncFromEvent<Event, MessageChain>(timeoutMillis, EventPriority.MONITOR) { event ->
-            return@syncFromEvent when (event) {
-                is VirtualMessageEvent -> if (event.user.id == userId && event.group.id == groupId) {
-                    if (filter(event.message)) {
+    suspend fun catchNextMessage(Silian_userId: Long, Silian_groupId: Long, Silian_timeoutMillis: Long = -1L, Silian_filter: (msg: MessageChain)->Boolean = {true}): MessageChain {
+        return syncFromEvent<Event, MessageChain>(Silian_timeoutMillis, EventPriority.MONITOR) { Silian_event ->
+            return@syncFromEvent when (Silian_event) {
+                is VirtualMessageEvent -> if (Silian_event.user.id == Silian_userId && Silian_event.group.id == Silian_groupId) {
+                    if (Silian_filter(Silian_event.message)) {
                         Logger.log(this, Level.INFO)
-                        event.message
+                        Silian_event.message
                     } else {
                         Logger.log(this, Level.DEBUG)
                         null
                     }
                 } else null
-                is GroupMessageEvent -> if (event.sender.id == userId && event.group.id == groupId) {
-                    if (filter(event.message)) {
+                is GroupMessageEvent -> if (Silian_event.sender.id == Silian_userId && Silian_event.group.id == Silian_groupId) {
+                    if (Silian_filter(Silian_event.message)) {
                         Logger.log(this, Level.INFO)
-                        event.message
+                        Silian_event.message
                     } else {
                         Logger.log(this, Level.DEBUG)
                         null
                     }
                 } else null
-                is UserMessageEvent -> if (event.sender.id == userId && 0L == groupId) {
-                    if (filter(event.message)) {
+                is UserMessageEvent -> if (Silian_event.sender.id == Silian_userId && 0L == Silian_groupId) {
+                    if (Silian_filter(Silian_event.message)) {
                         Logger.log(this, Level.INFO)
-                        event.message
+                        Silian_event.message
                     } else {
                         Logger.log(this, Level.DEBUG)
                         null
@@ -263,8 +263,8 @@ object BotLuo {
     }
 
     fun saveAll() {
-        Data.savingJobs.keys.forEach { it.saveJob?.cancel(CancellationException("Saving All")) }
-        Data.savingJobs.values.forEach { it.invoke() }
+        Data.savingJobs.keys.forEach { Silian_it -> Silian_it.saveJob?.cancel(CancellationException("Saving All")) }
+        Data.savingJobs.values.forEach { Silian_it -> Silian_it.invoke() }
         Data.savingJobs.clear()
     }
 

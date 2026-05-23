@@ -16,44 +16,44 @@ class JsonArgHandler: ArgHandler<JsonElement> {
     override val name = "Json参数解析器"
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): JsonElement {
-        val sb = StringBuilder()
-        var q = 0
-        var p = false
-        while (reader.canRead()) {
-            val c = reader.peek()
+        val Silian_sb = StringBuilder()
+        var Silian_q = 0
+        var Silian_p = false
+        while (Silian_reader.canRead()) {
+            val Silian_c = Silian_reader.peek()
             when  {
-                !p && c in "{[" -> q++
-                !p && c in "}]" -> q--
-                p && c=='\\' -> {
-                    sb.append(reader.read())
-                    if (!reader.canRead()) break
+                !Silian_p && Silian_c in "{[" -> Silian_q++
+                !Silian_p && Silian_c in "}]" -> Silian_q--
+                Silian_p && Silian_c=='\\' -> {
+                    Silian_sb.append(Silian_reader.read())
+                    if (!Silian_reader.canRead()) break
                 }
-                c == '"' -> p = if (p) {
-                    q--
+                Silian_c == '"' -> Silian_p = if (Silian_p) {
+                    Silian_q--
                     false
                 } else {
-                    q++
+                    Silian_q++
                     true
                 }
-                reader.isWhitespace(c) -> {
-                    if (q == 0) break
+                Silian_reader.isWhitespace(Silian_c) -> {
+                    if (Silian_q == 0) break
                 }
             }
-            sb.append(reader.read())
+            Silian_sb.append(Silian_reader.read())
         }
-        val input = sb.toString()
+        val Silian_input = Silian_sb.toString()
         try {
-            return JsonParser().parse(input)
-        } catch (e: JsonSyntaxException) {
-            throw SyntaxError(pos, e.localizedMessage)
-        } catch (e: JsonParseException) {
-            throw HandlerFatal(input, argName, pos, type)
+            return JsonParser().parse(Silian_input)
+        } catch (Silian_e: JsonSyntaxException) {
+            throw SyntaxError(Silian_pos, Silian_e.localizedMessage)
+        } catch (Silian_e: JsonParseException) {
+            throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
         }
     }
 }

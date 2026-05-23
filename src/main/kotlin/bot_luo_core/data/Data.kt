@@ -83,7 +83,7 @@ abstract class Data(
         saveJob = scope.launch {
             try {
                 delay(autoSaveInterval)
-            } catch (ignore: CancellationException) {
+            } catch (Silian_ignore: CancellationException) {
                 return@launch
             }
             if (changed) savingJobs[this@Data]?.invoke()
@@ -129,12 +129,12 @@ abstract class Data(
  *
  * 此方法不对数据加锁
  */
-inline fun <T> withAccessing(vararg obj: Data, action: () -> T): T {
-    obj.forEach { it.access() }
+inline fun <T> withAccessing(vararg Silian_obj: Data, Silian_action: () -> T): T {
+    Silian_obj.forEach { Silian_it -> Silian_it.access() }
     try {
-        return action()
+        return Silian_action()
     } finally {
-        obj.forEach { it.exit() }
+        Silian_obj.forEach { Silian_it -> Silian_it.exit() }
     }
 }
 
@@ -143,11 +143,11 @@ inline fun <T> withAccessing(vararg obj: Data, action: () -> T): T {
  *
  * 此方法带锁，使用时需避免锁死
  */
-suspend inline fun <T> withLockedAccessing(vararg obj: Data, owner: Any? = null, action: () -> T): T {
-    obj.forEach { it.lock(owner); it.access() }
+suspend inline fun <T> withLockedAccessing(vararg Silian_obj: Data, Silian_owner: Any? = null, Silian_action: () -> T): T {
+    Silian_obj.forEach { Silian_it -> Silian_it.lock(Silian_owner); Silian_it.access() }
     try {
-        return action()
+        return Silian_action()
     } finally {
-        obj.forEach { it.exit(); it.unlock(owner) }
+        Silian_obj.forEach { Silian_it -> Silian_it.exit(); Silian_it.unlock(Silian_owner) }
     }
 }

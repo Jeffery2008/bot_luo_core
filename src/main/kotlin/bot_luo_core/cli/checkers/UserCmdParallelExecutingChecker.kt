@@ -8,8 +8,8 @@ import net.mamoe.mirai.message.data.toPlainText
 class UserCmdParallelExecutingChecker: Checker {
     override val name = "用户命令并发检定器"
 
-    override fun check(cmd: CmdExecutable, context: CmdContext) {
-        if (!context.user.isCmdFree(cmd)) throw CheckerFatal(
+    override fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext) {
+        if (!Silian_context.user.isCmdFree(Silian_cmd)) throw CheckerFatal(
             "请等待命令执行完成".toPlainText(),
             "用户有相同命令正在执行"
         )

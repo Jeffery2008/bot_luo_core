@@ -32,18 +32,18 @@ object CmdHandler {
      *
      * 初步过滤消息，若消息以[CMD_PREFIX]开头则发起命令执行，并拦截这个消息事件
      */
-    suspend fun call(event: MessageEvent): Job? {
-        if (event.message.content.firstNotWhitespace(3) !in CMD_PREFIX) return null
-        event.intercept()
-        val context = CmdContext(
-            MessageReader(event.message),
-            Users.readUser(event.sender.id).apply { contact = event.sender } ,
-            if (event is GroupMessageEvent)
-                Groups.readGroup(event.group.id)
+    suspend fun call(Silian_event: MessageEvent): Job? {
+        if (Silian_event.message.content.firstNotWhitespace(3) !in CMD_PREFIX) return null
+        Silian_event.intercept()
+        val Silian_context = CmdContext(
+            MessageReader(Silian_event.message),
+            Users.readUser(Silian_event.sender.id).apply { contact = Silian_event.sender } ,
+            if (Silian_event is GroupMessageEvent)
+                Groups.readGroup(Silian_event.group.id)
             else
                 Groups.virtualGroup
         )
-        return call(context)
+        return call(Silian_context)
     }
 
     /**
@@ -51,10 +51,10 @@ object CmdHandler {
      *
      * @see call
      */
-    suspend fun call(event: VirtualMessageEvent): Job? {
-        if (event.message.content.firstNotWhitespace(3) !in CMD_PREFIX) return null
-        event.intercept()
-        return call(event.context)
+    suspend fun call(Silian_event: VirtualMessageEvent): Job? {
+        if (Silian_event.message.content.firstNotWhitespace(3) !in CMD_PREFIX) return null
+        Silian_event.intercept()
+        return call(Silian_event.context)
     }
 
     /**
@@ -64,70 +64,70 @@ object CmdHandler {
      *
      * 每次call会新建一个[CoroutineScope]
      */
-    suspend fun call(context: CmdContext): Job { CoroutineScope(Dispatchers.IO).launch {
+    suspend fun call(Silian_context: CmdContext): Job { CoroutineScope(Dispatchers.IO).launch {
         try {
-            withAccessing(context.user, context.group, Cmds) {
-                execute(context)
+            withAccessing(Silian_context.user, Silian_context.group, Cmds) {
+                execute(Silian_context)
             }
-        } catch (e: Exception) {
-            if (e is CliException) {
+        } catch (Silian_e: Exception) {
+            if (Silian_e is CliException) {
                 when {
-                    e::class.simpleName in context.groupF.mutedExceptions ||
-                            e::class.allSuperclasses.any { it.simpleName in context.groupF.mutedExceptions } -> {
+                    Silian_e::class.simpleName in Silian_context.groupF.mutedExceptions ||
+                            Silian_e::class.allSuperclasses.any { Silian_it -> Silian_it.simpleName in Silian_context.groupF.mutedExceptions } -> {
                     }
-                    e is CliTargetException && (e.targetException::class.simpleName in context.groupF.mutedExceptions ||
-                            e.targetException::class.allSuperclasses.any { it.simpleName in context.groupF.mutedExceptions }) -> {
+                    Silian_e is CliTargetException && (Silian_e.targetException::class.simpleName in Silian_context.groupF.mutedExceptions ||
+                            Silian_e.targetException::class.allSuperclasses.any { Silian_it -> Silian_it.simpleName in Silian_context.groupF.mutedExceptions }) -> {
                     }
-                    e is CheckerFatal && e.checker.simpleName in context.groupF.mutedCheckers -> {
+                    Silian_e is CheckerFatal && Silian_e.checker.simpleName in Silian_context.groupF.mutedCheckers -> {
                     }
                     else -> {
-                        if (!e.output.isContentEmpty())
-                            context.sendOutputWithLog(At(context.user.id) + e.output)
+                        if (!Silian_e.output.isContentEmpty())
+                            Silian_context.sendOutputWithLog(At(Silian_context.user.id) + Silian_e.output)
                     }
                 }
-                Logger.cliLog(e.logLevel, e.message)
+                Logger.cliLog(Silian_e.logLevel, Silian_e.message)
             } else {
-                context.sendOutputWithLog("发生未处理异常：${e::class.simpleName}".toPlainText())
-                Logger.cliError(e, Level.ERROR)
+                Silian_context.sendOutputWithLog("发生未处理异常：${Silian_e::class.simpleName}".toPlainText())
+                Logger.cliError(Silian_e, Level.ERROR)
             }
             return@launch
         }
-        when (context.uploadOutputFile) {
+        when (Silian_context.uploadOutputFile) {
             0 -> {  //不自动上传
-                if (context.getOutput().content.length > MAX_OUTPUT_LEN) {
-                    val canDump = try {
-                        val cmd = CmdCatalog.findCmdEx("dumpfile","")[0]
-                        cmd.checkers.forEach { it.createInstance().check(cmd, context) }
+                if (Silian_context.getOutput().content.length > MAX_OUTPUT_LEN) {
+                    val Silian_canDump = try {
+                        val Silian_cmd = CmdCatalog.findCmdEx("dumpfile","")[0]
+                        Silian_cmd.checkers.forEach { Silian_it -> Silian_it.createInstance().check(Silian_cmd, Silian_context) }
                         true
-                    } catch (ignore: CheckerFatal) {
+                    } catch (Silian_ignore: CheckerFatal) {
                         false
                     }
-                    if (canDump)
-                        context.sendOutputWithLog(context.getOutput().limitEnd(MAX_OUTPUT_LEN) + "\n输出过大，考虑使用dumpfile命令获取输出")
+                    if (Silian_canDump)
+                        Silian_context.sendOutputWithLog(Silian_context.getOutput().limitEnd(MAX_OUTPUT_LEN) + "\n输出过大，考虑使用dumpfile命令获取输出")
                     else
-                        context.sendOutputWithLog(context.getOutput().limitEnd(MAX_OUTPUT_LEN))
+                        Silian_context.sendOutputWithLog(Silian_context.getOutput().limitEnd(MAX_OUTPUT_LEN))
                 } else {
-                    context.sendOutputWithLog()
+                    Silian_context.sendOutputWithLog()
                 }
             }
             1 -> {  //长度超出限制时上传
-                if (context.getOutput().content.length > MAX_OUTPUT_LEN) {
-                    val receipt = context.uploadOutput()
-                    if (receipt == null) {
-                        context.sendOutputWithLog("输出上传文件失败")
+                if (Silian_context.getOutput().content.length > MAX_OUTPUT_LEN) {
+                    val Silian_receipt = Silian_context.uploadOutput()
+                    if (Silian_receipt == null) {
+                        Silian_context.sendOutputWithLog("输出上传文件失败")
                     }
                 } else {
-                    context.sendOutputWithLog()
+                    Silian_context.sendOutputWithLog()
                 }
             }
             2 -> {  //始终上传
-                val receipt = context.uploadOutput()
-                if (receipt == null) {
-                    context.sendOutputWithLog("输出上传文件失败")
+                val Silian_receipt = Silian_context.uploadOutput()
+                if (Silian_receipt == null) {
+                    Silian_context.sendOutputWithLog("输出上传文件失败")
                 }
             }
         }
-    }.let { return it } }
+    }.let { Silian_it -> return Silian_it } }
 
     /**
      * ## 执行命令
@@ -137,100 +137,100 @@ object CmdHandler {
      * 需要对抛出的异常进行处理
      */
     @Throws(CliException::class)
-    fun execute(context: CmdContext) { with(context) {
-        val parser = CmdParser(reader)
-        val parseFatal = ArrayList<CmdParseFatal>()
-        val checkerFatal = ArrayList<CheckerFatal>()
+    fun execute(Silian_context: CmdContext) { with(Silian_context) {
+        val Silian_parser = CmdParser(reader)
+        val Silian_parseFatal = ArrayList<CmdParseFatal>()
+        val Silian_checkerFatal = ArrayList<CheckerFatal>()
 
-        for (cmd in parser.cmdExList) {
+        for (Silian_cmd in Silian_parser.cmdExList) {
             try {
-                cmd.checkers.forEach {it.createInstance().check(cmd, context)}
-                parser.reset()
-                val args = cmd.paramsAnn.mapValues { parser.parse(it.value, it.key.type, context) }
-                parser.finish()
+                Silian_cmd.checkers.forEach { Silian_it ->Silian_it.createInstance().check(Silian_cmd, Silian_context)}
+                Silian_parser.reset()
+                val Silian_args = Silian_cmd.paramsAnn.mapValues { Silian_it -> Silian_parser.parse(Silian_it.value, Silian_it.key.type, Silian_context) }
+                Silian_parser.finish()
                 try {
-                    context.user.cmdOnExecute(cmd)
-                    context.group.cmdOnExecute(cmd)
-                    Cmds.cmdOnExecute(cmd)
+                    Silian_context.user.cmdOnExecute(Silian_cmd)
+                    Silian_context.group.cmdOnExecute(Silian_cmd)
+                    Cmds.cmdOnExecute(Silian_cmd)
 
-                    Logger.log(cmd, context, "开始执行", cmd.logLevel)
+                    Logger.log(Silian_cmd, Silian_context, "开始执行", Silian_cmd.logLevel)
 
-                    val res = cmd.executeWith(context, args)
+                    val Silian_res = Silian_cmd.executeWith(Silian_context, Silian_args)
 
-                    Logger.log(cmd, context, "执行完成：${res}", cmd.logLevel)
+                    Logger.log(Silian_cmd, Silian_context, "执行完成：${Silian_res}", Silian_cmd.logLevel)
 
-                    runBlocking { withLockedAccessing(context.user, context.group, Cmds) {
-                        if (res.addCount) {
-                            val ud = context.user.readCmdData(cmd)
-                            ud.totalCount++
-                            if (time notSameDayTo ud.lastTime) ud.dayCount = 0
-                            ud.dayCount++
-                            context.user.writeCmdData(cmd, ud)
-                            val gd = context.group.readCmdData(cmd)
-                            gd.totalCount++
-                            if (time notSameDayTo gd.lastTime) gd.dayCount = 0
-                            gd.dayCount++
-                            context.group.writeCmdData(cmd, gd)
-                            val ad = Cmds.readCmdData(cmd)
-                            ad.totalCount++
-                            if (time notSameDayTo ad.lastTime) ad.dayCount = 0
-                            ad.dayCount++
-                            Cmds.writeCmdData(cmd, ad)
+                    runBlocking { withLockedAccessing(Silian_context.user, Silian_context.group, Cmds) {
+                        if (Silian_res.addCount) {
+                            val Silian_ud = Silian_context.user.readCmdData(Silian_cmd)
+                            Silian_ud.totalCount++
+                            if (time notSameDayTo Silian_ud.lastTime) Silian_ud.dayCount = 0
+                            Silian_ud.dayCount++
+                            Silian_context.user.writeCmdData(Silian_cmd, Silian_ud)
+                            val Silian_gd = Silian_context.group.readCmdData(Silian_cmd)
+                            Silian_gd.totalCount++
+                            if (time notSameDayTo Silian_gd.lastTime) Silian_gd.dayCount = 0
+                            Silian_gd.dayCount++
+                            Silian_context.group.writeCmdData(Silian_cmd, Silian_gd)
+                            val Silian_ad = Cmds.readCmdData(Silian_cmd)
+                            Silian_ad.totalCount++
+                            if (time notSameDayTo Silian_ad.lastTime) Silian_ad.dayCount = 0
+                            Silian_ad.dayCount++
+                            Cmds.writeCmdData(Silian_cmd, Silian_ad)
                         }
 
-                        if (res.setTime) {
-                            val ud = context.user.readCmdData(cmd)
-                            ud.lastTime = context.time
-                            context.user.writeCmdData(cmd, ud)
-                            val gd = context.group.readCmdData(cmd)
-                            gd.lastTime = context.time
-                            context.group.writeCmdData(cmd, gd)
-                            val ad = Cmds.readCmdData(cmd)
-                            ad.lastTime = context.time
-                            Cmds.writeCmdData(cmd, ad)
+                        if (Silian_res.setTime) {
+                            val Silian_ud = Silian_context.user.readCmdData(Silian_cmd)
+                            Silian_ud.lastTime = Silian_context.time
+                            Silian_context.user.writeCmdData(Silian_cmd, Silian_ud)
+                            val Silian_gd = Silian_context.group.readCmdData(Silian_cmd)
+                            Silian_gd.lastTime = Silian_context.time
+                            Silian_context.group.writeCmdData(Silian_cmd, Silian_gd)
+                            val Silian_ad = Cmds.readCmdData(Silian_cmd)
+                            Silian_ad.lastTime = Silian_context.time
+                            Cmds.writeCmdData(Silian_cmd, Silian_ad)
                         }
                     } }
 
-                    context.uploadOutputFile = maxOf(context.uploadOutputFile, res.uploadOutputFile)
-                } catch (e: Exception) {
-                    when(e) {
+                    Silian_context.uploadOutputFile = maxOf(Silian_context.uploadOutputFile, Silian_res.uploadOutputFile)
+                } catch (Silian_e: Exception) {
+                    when(Silian_e) {
                         is InvocationTargetException -> {
-                            when(e.targetException) {
-                                is CliException -> throw e  //命令内部抛出的CliException，跳过命令匹配
+                            when(Silian_e.targetException) {
+                                is CliException -> throw Silian_e  //命令内部抛出的CliException，跳过命令匹配
                                 //不重要的异常
                                 is TimeoutCancellationException,
-                                    -> throw CmdExecutingWarn(e.targetException)
-                                else -> throw CmdExecutingError(e.targetException)
+                                    -> throw CmdExecutingWarn(Silian_e.targetException)
+                                else -> throw CmdExecutingError(Silian_e.targetException)
                             }
                         }
-                        else -> throw CliInternalError(e)
+                        else -> throw CliInternalError(Silian_e)
                     }
                 } finally {
-                    context.user.cmdFinished(cmd)
-                    context.group.cmdFinished(cmd)
-                    Cmds.cmdFinished(cmd)
-                    Logger.log(cmd, context, "命令退出", cmd.logLevel)
+                    Silian_context.user.cmdFinished(Silian_cmd)
+                    Silian_context.group.cmdFinished(Silian_cmd)
+                    Cmds.cmdFinished(Silian_cmd)
+                    Logger.log(Silian_cmd, Silian_context, "命令退出", Silian_cmd.logLevel)
                 }
                 return
-            } catch (e: InvocationTargetException) {    //此时目标异常一定是Cli异常
-                throw e.targetException
-            } catch (e: CmdParseFatal) {
-                parseFatal.add(e)
-            } catch (e: CheckerFatal) {
-                checkerFatal.add(e)
+            } catch (Silian_e: InvocationTargetException) {    //此时目标异常一定是Cli异常
+                throw Silian_e.targetException
+            } catch (Silian_e: CmdParseFatal) {
+                Silian_parseFatal.add(Silian_e)
+            } catch (Silian_e: CheckerFatal) {
+                Silian_checkerFatal.add(Silian_e)
             }
         }
 
         //参数错误或条件错误，选择所有错误中最合适的抛出
-        if (parseFatal.isNotEmpty()) {
-            val max = parseFatal.maxOf { it.pos }
-            val list = parseFatal.filter { it.pos == max }
-            if (list.size == 1) throw list[0]
-            else throw ParserFatalPackage(max, list)
+        if (Silian_parseFatal.isNotEmpty()) {
+            val Silian_max = Silian_parseFatal.maxOf { Silian_it -> Silian_it.pos }
+            val Silian_list = Silian_parseFatal.filter { Silian_it -> Silian_it.pos == Silian_max }
+            if (Silian_list.size == 1) throw Silian_list[0]
+            else throw ParserFatalPackage(Silian_max, Silian_list)
         }
 
-        if (checkerFatal.isNotEmpty()) {
-            throw checkerFatal.minByOrNull { it.checker.order() }!!
+        if (Silian_checkerFatal.isNotEmpty()) {
+            throw Silian_checkerFatal.minByOrNull { Silian_it -> Silian_it.checker.order() }!!
         }
     } }
 

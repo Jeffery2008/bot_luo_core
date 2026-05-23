@@ -39,121 +39,121 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "group-add", alias = ["ga"], pmsLevel = CmdPermissionLevel.OP, title = "添加群组标签", order = 0)
     suspend fun groupAdd(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待加入标签", handler = TagArgHandler::class, multiValued = true)
-        tagIn: ArrayList<String>
+        Silian_tagIn: ArrayList<String>
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
-            context.print("不允许修改内建标签“$tag”")
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
+            context.print("不允许修改内建标签“$Silian_tag”")
             return FATAL
         }
 
-        var suc = 0
-        val table = TableBuilder(4)
-        table.th("群组标签添加 —— 标签($tag)").br()
+        var Silian_suc = 0
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("群组标签添加 —— 标签($Silian_tag)").br()
 
         withLockedAccessing(GroupTags) {
-            for (t in tagIn) {
-                if (addToGroupTag(tag, t)) {
-                    table.tr().td(t).td("[√] success added")
-                    suc++
+            for (Silian_t in Silian_tagIn) {
+                if (addToGroupTag(Silian_tag, Silian_t)) {
+                    Silian_table.tr().td(Silian_t).td("[√] success added")
+                    Silian_suc++
                 } else {
-                    table.tr().td(t).td("[×] duplicated item or circulated tag")
+                    Silian_table.tr().td(Silian_t).td("[×] duplicated item or circulated tag")
                 }
             }
         }
-        context.print(table.toString())
-        return if (suc > 0) SUCCESS else FATAL
+        context.print(Silian_table.toString())
+        return if (Silian_suc > 0) SUCCESS else FATAL
     }
 
     @Method(name = "group-add", alias = ["ga"], pmsLevel = CmdPermissionLevel.OP, title = "添加群组标签", order = 1)
     suspend fun groupAdd1(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待加入群组", handler = GroupArgHandler::class, multiValued = true)
-        groupIn: ArrayList<Group>
+        Silian_groupIn: ArrayList<Group>
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
-            context.print("不允许修改内建标签“$tag”")
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
+            context.print("不允许修改内建标签“$Silian_tag”")
             return FATAL
         }
 
-        var suc = 0
-        val table = TableBuilder(4)
-        table.th("群组标签添加 —— 标签($tag)").br()
+        var Silian_suc = 0
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("群组标签添加 —— 标签($Silian_tag)").br()
 
         withLockedAccessing(GroupTags) {
-            for (g in groupIn) {
-                if (addToGroupTag(tag, g.id.toString())) {
-                    table.tr(g.name).td("(${g.id})").td("[√] success added")
-                    suc++
+            for (Silian_g in Silian_groupIn) {
+                if (addToGroupTag(Silian_tag, Silian_g.id.toString())) {
+                    Silian_table.tr(Silian_g.name).td("(${Silian_g.id})").td("[√] success added")
+                    Silian_suc++
                 } else {
-                    table.tr(g.name).td("(${g.id})").td("[×] duplicated item")
+                    Silian_table.tr(Silian_g.name).td("(${Silian_g.id})").td("[×] duplicated item")
                 }
             }
         }
-        context.print(table.toString())
-        return if (suc > 0) SUCCESS else FATAL
+        context.print(Silian_table.toString())
+        return if (Silian_suc > 0) SUCCESS else FATAL
     }
 
     @Method(name = "user-add", alias = ["ua"], pmsLevel = CmdPermissionLevel.OP, title = "添加用户标签", order = 0)
     suspend fun userAdd(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待加入标签", handler = TagArgHandler::class, multiValued = true)
-        tagIn: ArrayList<String>
+        Silian_tagIn: ArrayList<String>
     ): CmdReceipt {
-        if (tag in BUILTIN_USER_TAGS) {
-            context.print("不允许修改内建标签“$tag”")
+        if (Silian_tag in BUILTIN_USER_TAGS) {
+            context.print("不允许修改内建标签“$Silian_tag”")
             return FATAL
         }
 
-        var suc = 0
-        val table = TableBuilder(4)
-        table.th("用户标签添加 —— 标签($tag)").br()
+        var Silian_suc = 0
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("用户标签添加 —— 标签($Silian_tag)").br()
 
         withLockedAccessing(UserTags) {
-            for (t in tagIn) {
-                if (addToUserTag(tag, t)) {
-                    table.tr().td(t).td("[√] success added")
-                    suc++
+            for (Silian_t in Silian_tagIn) {
+                if (addToUserTag(Silian_tag, Silian_t)) {
+                    Silian_table.tr().td(Silian_t).td("[√] success added")
+                    Silian_suc++
                 } else {
-                    table.tr().td(t).td("[×] duplicated item or circulated tag")
+                    Silian_table.tr().td(Silian_t).td("[×] duplicated item or circulated tag")
                 }
             }
         }
-        context.print(table.toString())
-        return if (suc > 0) SUCCESS else FATAL
+        context.print(Silian_table.toString())
+        return if (Silian_suc > 0) SUCCESS else FATAL
     }
 
     @Method(name = "user-add", alias = ["ua"], pmsLevel = CmdPermissionLevel.OP, title = "添加用户标签", order = 1)
     suspend fun userAdd1(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待加入用户", handler = UserArgHandler::class, multiValued = true)
-        userIn: ArrayList<User>
+        Silian_userIn: ArrayList<User>
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
-            context.print("不允许修改内建标签“$tag”")
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
+            context.print("不允许修改内建标签“$Silian_tag”")
             return FATAL
         }
 
-        var suc = 0
-        val table = TableBuilder(4)
-        table.th("用户标签添加 —— 标签($tag)").br()
+        var Silian_suc = 0
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("用户标签添加 —— 标签($Silian_tag)").br()
 
         withLockedAccessing(UserTags) {
-            for (u in userIn) {
-                if (addToUserTag(tag, u.id.toString())) {
-                    table.tr(u.name).td("(${u.id})").td("[√] success added")
-                    suc++
+            for (Silian_u in Silian_userIn) {
+                if (addToUserTag(Silian_tag, Silian_u.id.toString())) {
+                    Silian_table.tr(Silian_u.name).td("(${Silian_u.id})").td("[√] success added")
+                    Silian_suc++
                 } else {
-                    table.tr(u.name).td("(${u.id})").td("[×] duplicated item")
+                    Silian_table.tr(Silian_u.name).td("(${Silian_u.id})").td("[×] duplicated item")
                 }
             }
         }
-        context.print(table.toString())
-        return if (suc > 0) SUCCESS else FATAL
+        context.print(Silian_table.toString())
+        return if (Silian_suc > 0) SUCCESS else FATAL
     }
 
     /*  ========================  list  ========================  */
@@ -161,25 +161,25 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "group-list", alias = ["gl"], pmsLevel = CmdPermissionLevel.OP, title = "列出群组标签")
     fun groupList(
         @Argument(name = "标签", handler = TagArgHandler::class, required = false)
-        tag: String?
+        Silian_tag: String?
     ): CmdReceipt {
-        val table = TableBuilder(4)
-        if (tag == null) {
-            table.th("群组标签 —— 所有标签").br()
-            for (t in GroupTags.tags.keys) {
-                table.tr(t)
+        val Silian_table = TableBuilder(4)
+        if (Silian_tag == null) {
+            Silian_table.th("群组标签 —— 所有标签").br()
+            for (Silian_t in GroupTags.tags.keys) {
+                Silian_table.tr(Silian_t)
             }
-            for (t in BUILTIN_GROUP_TAGS) {
-                table.tr(t).td("*")
+            for (Silian_t in BUILTIN_GROUP_TAGS) {
+                Silian_table.tr(Silian_t).td("*")
             }
-            context.print(table.toString())
+            context.print(Silian_table.toString())
             return SUCCESS
         } else {
-            table.th("群组标签 —— 标签($tag)").br()
-            for (g in readGroupTag(tag, context)!!) {
-                table.tr("G(${g.id})").td(g.name)
+            Silian_table.th("群组标签 —— 标签($Silian_tag)").br()
+            for (Silian_g in readGroupTag(Silian_tag, context)!!) {
+                Silian_table.tr("G(${Silian_g.id})").td(Silian_g.name)
             }
-            context.print(table.toString())
+            context.print(Silian_table.toString())
             return SUCCESS
         }
     }
@@ -187,25 +187,25 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "user-list", alias = ["ul"], pmsLevel = CmdPermissionLevel.OP, title = "列出用户标签")
     fun userList(
         @Argument(name = "标签", handler = TagArgHandler::class, required = false)
-        tag: String?
+        Silian_tag: String?
     ): CmdReceipt {
-        val table = TableBuilder(4)
-        if (tag == null) {
-            table.th("用户标签 —— 所有标签").br()
-            for (t in UserTags.tags.keys) {
-                table.tr(t)
+        val Silian_table = TableBuilder(4)
+        if (Silian_tag == null) {
+            Silian_table.th("用户标签 —— 所有标签").br()
+            for (Silian_t in UserTags.tags.keys) {
+                Silian_table.tr(Silian_t)
             }
-            for (t in BUILTIN_USER_TAGS) {
-                table.tr(t).td("*")
+            for (Silian_t in BUILTIN_USER_TAGS) {
+                Silian_table.tr(Silian_t).td("*")
             }
-            context.print(table.toString())
+            context.print(Silian_table.toString())
             return SUCCESS
         } else {
-            table.th("用户标签 —— 标签($tag)").br()
-            for (u in readUserTag(tag, context)!!) {
-                table.tr("U(${u.id})")
+            Silian_table.th("用户标签 —— 标签($Silian_tag)").br()
+            for (Silian_u in readUserTag(Silian_tag, context)!!) {
+                Silian_table.tr("U(${Silian_u.id})")
             }
-            context.print(table.toString())
+            context.print(Silian_table.toString())
             return SUCCESS
         }
     }
@@ -215,24 +215,24 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "group-tree", alias = ["gt"], pmsLevel = CmdPermissionLevel.OP, title = "展开群组标签")
     fun groupTree(
         @Argument(name = "标签", handler = TagArgHandler::class)
-        tag: String
+        Silian_tag: String
     ): CmdReceipt {
-        val table = TableBuilder(1)
-        table.th("展开群组标签 —— 标签($tag)")
-        tree(tag, table) { GroupTags.tags[it] ?: ArrayList() }
-        context.print(table.toString())
+        val Silian_table = TableBuilder(1)
+        Silian_table.th("展开群组标签 —— 标签($Silian_tag)")
+        tree(Silian_tag, Silian_table) { GroupTags.tags[it] ?: ArrayList() }
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
     @Method(name = "user-tree", alias = ["ut"], pmsLevel = CmdPermissionLevel.OP, title = "展开用户标签")
     fun userTree(
         @Argument(name = "标签", handler = TagArgHandler::class)
-        tag: String
+        Silian_tag: String
     ): CmdReceipt {
-        val table = TableBuilder(1)
-        table.th("展开用户标签 —— 标签($tag)")
-        tree(tag, table) { UserTags.tags[it] ?: ArrayList() }
-        context.print(table.toString())
+        val Silian_table = TableBuilder(1)
+        Silian_table.th("展开用户标签 —— 标签($Silian_tag)")
+        tree(Silian_tag, Silian_table) { UserTags.tags[it] ?: ArrayList() }
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
@@ -241,22 +241,22 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "group-remove", alias = ["gr"], pmsLevel = CmdPermissionLevel.OP, title = "删除群组标签", order = 0)
     suspend fun groupRem(
         @Argument(name = "待删除标签", handler = TagArgHandler::class)
-        tag: String
+        Silian_tag: String
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
             context.print("不允许修改内建标签")
             return FATAL
         }
-        context.sendMessageWithLog(context.user.getAt() + "是否要删除整个 $tag 标签及其引用（y/n）")
+        context.sendMessageWithLog(context.user.getAt() + "是否要删除整个 $Silian_tag 标签及其引用（y/n）")
         return if (context.nextYorN(timeoutMillis = 15000) {
             context.print("操作超时，")
             false
         }) {
-            if (withLockedAccessing(GroupTags) { remGroupTag(tag) }) {
-                context.print("已移除标签 $tag 及其引用")
+            if (withLockedAccessing(GroupTags) { remGroupTag(Silian_tag) }) {
+                context.print("已移除标签 $Silian_tag 及其引用")
                 SUCCESS
             } else {
-                context.print("标签 $tag 不存在且未被引用")
+                context.print("标签 $Silian_tag 不存在且未被引用")
                 FATAL
             }
         } else {
@@ -268,22 +268,22 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "user-remove", alias = ["ur"], pmsLevel = CmdPermissionLevel.OP, title = "删除用户标签", order = 0)
     suspend fun userRem(
         @Argument(name = "待删除标签", handler = TagArgHandler::class)
-        tag: String
+        Silian_tag: String
     ): CmdReceipt {
-        if (tag in BUILTIN_USER_TAGS) {
+        if (Silian_tag in BUILTIN_USER_TAGS) {
             context.print("不允许修改内建标签")
             return FATAL
         }
-        context.sendMessageWithLog(context.user.getAt() + "是否要删除整个 $tag 标签及其引用（y/n）")
+        context.sendMessageWithLog(context.user.getAt() + "是否要删除整个 $Silian_tag 标签及其引用（y/n）")
         return if (context.nextYorN(timeoutMillis = 15000) {
                 context.print("操作超时，")
                 false
             }) {
-            if (withLockedAccessing(UserTags) { remUserTag(tag) }) {
-                context.print("已移除标签 $tag 及其引用")
+            if (withLockedAccessing(UserTags) { remUserTag(Silian_tag) }) {
+                context.print("已移除标签 $Silian_tag 及其引用")
                 SUCCESS
             } else {
-                context.print("标签 $tag 不存在且未被引用")
+                context.print("标签 $Silian_tag 不存在且未被引用")
                 FATAL
             }
         } else {
@@ -295,50 +295,50 @@ class TagCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "group-remove", alias = ["gr"], pmsLevel = CmdPermissionLevel.OP, title = "移除群组标签", order = 1)
     suspend fun groupRem(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待移除群组或标签", multiValued = true)
-        itemsIn: ArrayList<String>
+        Silian_itemsIn: ArrayList<String>
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
             context.print("不允许修改内建标签")
             return FATAL
         }
-        val table = TableBuilder(4)
-        table.th("移除群组标签 —— 标签($tag)")
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("移除群组标签 —— 标签($Silian_tag)")
         withLockedAccessing(GroupTags) {
-            for (i in itemsIn) {
-                if (remFromGroupTag(tag, i.toLowercase()))
-                    table.tr().td(i).td("[√] success removed")
+            for (Silian_i in Silian_itemsIn) {
+                if (remFromGroupTag(Silian_tag, Silian_i.toLowercase()))
+                    Silian_table.tr().td(Silian_i).td("[√] success removed")
                 else
-                    table.tr().td(i).td("[×] tag or item not found")
+                    Silian_table.tr().td(Silian_i).td("[×] tag or item not found")
             }
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
     @Method(name = "group-remove", alias = ["gr"], pmsLevel = CmdPermissionLevel.OP, title = "移除群组标签", order = 1)
     suspend fun userRem(
         @Argument(name = "被操作标签", handler = TagArgHandler::class)
-        tag: String,
+        Silian_tag: String,
         @Argument(name = "待移除用户或标签", multiValued = true)
-        itemsIn: ArrayList<String>
+        Silian_itemsIn: ArrayList<String>
     ): CmdReceipt {
-        if (tag in BUILTIN_GROUP_TAGS) {
+        if (Silian_tag in BUILTIN_GROUP_TAGS) {
             context.print("不允许修改内建标签")
             return FATAL
         }
-        val table = TableBuilder(4)
-        table.th("移除用户标签 —— 标签($tag)")
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("移除用户标签 —— 标签($Silian_tag)")
         withLockedAccessing(UserTags) {
-            for (i in itemsIn) {
-                if (remFromUserTag(tag, i.toLowercase()))
-                    table.tr().td(i).td("[√] success removed")
+            for (Silian_i in Silian_itemsIn) {
+                if (remFromUserTag(Silian_tag, Silian_i.toLowercase()))
+                    Silian_table.tr().td(Silian_i).td("[√] success removed")
                 else
-                    table.tr().td(i).td("[×] tag or item not found")
+                    Silian_table.tr().td(Silian_i).td("[×] tag or item not found")
             }
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 }

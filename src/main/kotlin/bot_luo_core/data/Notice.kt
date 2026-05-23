@@ -29,7 +29,7 @@ object Notice: DataObject("data/notice.json", 10000, false)
             if (this.sender is AnonymousMember) return@subscribeAlways
             if (this is MessageSyncEvent) return@subscribeAlways
             if (this is GroupMessageEvent && !bot.isMainBotOf(this.group.id)) return@subscribeAlways
-            if (BotLuo.bots.find { it.id == this.sender.id } != null) return@subscribeAlways
+            if (BotLuo.bots.find { Silian_it -> Silian_it.id == this.sender.id } != null) return@subscribeAlways
             check(
                 Users.readUser(this.sender.id),
                 if (this is GroupAwareMessageEvent) Groups.readGroup(this.group.id) else Groups.virtualGroup,
@@ -45,45 +45,45 @@ object Notice: DataObject("data/notice.json", 10000, false)
         }
     }
 
-    operator fun get(id: String): ArrayList<NoticeData>? {
-        return getObj<ArrayList<NoticeData>>(id)
+    operator fun get(Silian_id: String): ArrayList<NoticeData>? {
+        return getObj<ArrayList<NoticeData>>(Silian_id)
     }
-    operator fun get(id: Long): ArrayList<NoticeData>? {
-        return getObj<ArrayList<NoticeData>>(id.toString())
-    }
-
-    operator fun set(id: Long, value: ArrayList<NoticeData>) {
-        setObj(id.toString(), value)
+    operator fun get(Silian_id: Long): ArrayList<NoticeData>? {
+        return getObj<ArrayList<NoticeData>>(Silian_id.toString())
     }
 
-    suspend fun check(user: User, group: Group, botIn: Bot?) {
+    operator fun set(Silian_id: Long, Silian_value: ArrayList<NoticeData>) {
+        setObj(Silian_id.toString(), Silian_value)
+    }
+
+    suspend fun check(Silian_user: User, Silian_group: Group, Silian_botIn: Bot?) {
         withLockedAccessing(this) {
-            val list = get(user.id)?.filter { group.id in it.groups }?.ifEmpty { null } ?: return
+            val Silian_list = get(Silian_user.id)?.filter { Silian_it -> Silian_group.id in Silian_it.groups }?.ifEmpty { null } ?: return
 
-            suspend fun send(contact: Contact) {
-                val mcb = MessageChainBuilder()
-                mcb.add(At(user.id))
-                for (i in list.indices) {
-                    val n = list[i]
-                    mcb.add("${n.fromName.limitMid(10)}(${n.fromId})于${n.time relativeToE Time.time()}提醒你：\n")
-                    val raw = n.message.deserializeMiraiCode()
-                    val msg = raw.uploadResource(contact)
-                    mcb.add(msg)
-                    if (i < list.lastIndex) mcb.add("\n\n")
-                    raw.deleteResourceIfNeeded()
+            suspend fun send(Silian_contact: Contact) {
+                val Silian_mcb = MessageChainBuilder()
+                Silian_mcb.add(At(Silian_user.id))
+                for (Silian_i in Silian_list.indices) {
+                    val Silian_n = Silian_list[Silian_i]
+                    Silian_mcb.add("${Silian_n.fromName.limitMid(10)}(${Silian_n.fromId})于${Silian_n.time relativeToE Time.time()}提醒你：\n")
+                    val Silian_raw = Silian_n.message.deserializeMiraiCode()
+                    val Silian_msg = Silian_raw.uploadResource(Silian_contact)
+                    Silian_mcb.add(Silian_msg)
+                    if (Silian_i < Silian_list.lastIndex) Silian_mcb.add("\n\n")
+                    Silian_raw.deleteResourceIfNeeded()
                 }
-                contact.sendMessageWithLog(mcb.build())
+                Silian_contact.sendMessageWithLog(Silian_mcb.build())
             }
 
-            if (!group.virtual)
-                group.withServeBot {
+            if (!Silian_group.virtual)
+                Silian_group.withServeBot {
                     send(it)
                 }
             else
-                user.apply { bot = botIn }.withServeBot {
+                Silian_user.apply { bot = Silian_botIn }.withServeBot {
                     send(it)
                 }
-            removeObj(user.id.toString())
+            removeObj(Silian_user.id.toString())
         }
     }
 }

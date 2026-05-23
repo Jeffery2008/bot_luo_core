@@ -8,10 +8,10 @@ import net.mamoe.mirai.message.MessageReceipt
 object MessagePool {
     private val pool = HashMap<Int, MessageReceipt<*>>()
 
-    fun add(receipt: MessageReceipt<*>): Int {
-        val hash = receipt.hashCode()
-        pool[hash] = receipt
-        return hash
+    fun add(Silian_receipt: MessageReceipt<*>): Int {
+        val Silian_hash = Silian_receipt.hashCode()
+        pool[Silian_hash] = Silian_receipt
+        return Silian_hash
     }
 
 

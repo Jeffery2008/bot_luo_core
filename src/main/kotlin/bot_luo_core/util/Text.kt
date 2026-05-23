@@ -12,33 +12,33 @@ import java.util.*
 object Text {
 
     fun String.escapeRegex(): String {
-        val sb = StringBuilder()
-        this@escapeRegex.forEach {
-            if (it in  ".\\+*?[^]\$(){}=!<>|:-" ) sb.append('\\')
-            sb.append(it)
+        val Silian_sb = StringBuilder()
+        this@escapeRegex.forEach { Silian_it ->
+            if (Silian_it in  ".\\+*?[^]\$(){}=!<>|:-" ) Silian_sb.append('\\')
+            Silian_sb.append(Silian_it)
         }
-        return sb.toString()
+        return Silian_sb.toString()
     }
 
     fun String.escapeJson(): String = GSON.toJson(this@escapeJson)
 
-    infix operator fun String.times(n: Int): String {
-        if (n<=0) return ""
-        val sb = StringBuilder()
-        repeat(n) { sb.append(this) }
-        return sb.toString()
+    infix operator fun String.times(Silian_n: Int): String {
+        if (Silian_n<=0) return ""
+        val Silian_sb = StringBuilder()
+        repeat(Silian_n) { Silian_sb.append(this) }
+        return Silian_sb.toString()
     }
 
-    infix operator fun Char.times(n: Int): String {
-        if (n<=0) return ""
-        val sb = StringBuilder()
-        repeat(n) { sb.append(this) }
-        return sb.toString()
+    infix operator fun Char.times(Silian_n: Int): String {
+        if (Silian_n<=0) return ""
+        val Silian_sb = StringBuilder()
+        repeat(Silian_n) { Silian_sb.append(this) }
+        return Silian_sb.toString()
     }
 
-    fun String.firstNotWhitespace(max: Int = this.length): Char? {
-        for (i in 0 until minOf(max, length)) {
-            if (!Character.isWhitespace(this[i])) return this[i]
+    fun String.firstNotWhitespace(Silian_max: Int = this.length): Char? {
+        for (Silian_i in 0 until minOf(Silian_max, length)) {
+            if (!Character.isWhitespace(this[Silian_i])) return this[Silian_i]
         }
         return null
     }
@@ -56,10 +56,10 @@ object Text {
     /**
      * 限制总长，当超出给定长度时从头部截断
      */
-    fun String.limitStart(len: Int): String {
-        if (len <= 3) return '.'*len
-        return if (this.length > len)
-            "..." + this.substring(this.length - len + 3)
+    fun String.limitStart(Silian_len: Int): String {
+        if (Silian_len <= 3) return '.'*Silian_len
+        return if (this.length > Silian_len)
+            "..." + this.substring(this.length - Silian_len + 3)
         else
             this
     }
@@ -67,9 +67,9 @@ object Text {
     /**
      * 限制总长，当超出给定长度时从尾部截断
      */
-    fun String.limitEnd(len: Int): String {
-        if (len <= 3) return '.'*len
-        return if (this.length > len)
+    fun String.limitEnd(Silian_len: Int): String {
+        if (Silian_len <= 3) return '.'*Silian_len
+        return if (this.length > Silian_len)
             this.substring(0..len-4) + "..."
         else
             this
@@ -78,32 +78,32 @@ object Text {
     /**
      * 限制总长，当超出给定长度时去除中间
      */
-    fun String.limitMid(len: Int): String {
-        if (len <= 3) return '.'*len
-        return if (this.length > len)
-            this.substring(0 until  (len-3)/2) + "..." + this.substring(length - (len-3)/2 until length )
+    fun String.limitMid(Silian_len: Int): String {
+        if (Silian_len <= 3) return '.'*Silian_len
+        return if (this.length > Silian_len)
+            this.substring(0 until  (Silian_len-3)/2) + "..." + this.substring(length - (Silian_len-3)/2 until length )
         else
             this
     }
 
-    fun MessageChain.limitEnd(len: Int): MessageChain {
-        val mcb = MessageChainBuilder()
-        var l = 0
-        for (m in this) {
-            l += m.content.length
-            if (l > len) {
-                if (m is PlainText) {
-                    mcb.add(m.content.limitEnd(len - l + m.content.length))
+    fun MessageChain.limitEnd(Silian_len: Int): MessageChain {
+        val Silian_mcb = MessageChainBuilder()
+        var Silian_l = 0
+        for (Silian_m in this) {
+            Silian_l += Silian_m.content.length
+            if (Silian_l > Silian_len) {
+                if (Silian_m is PlainText) {
+                    Silian_mcb.add(Silian_m.content.limitEnd(Silian_len - Silian_l + Silian_m.content.length))
                 }
                 break
             }
         }
-        return mcb.build()
+        return Silian_mcb.build()
     }
 
-    fun formatUUID(uuid: String): String {
-        return uuid.replace("-", "").let {
-            "${it.substring(0..8)}-"
+    fun formatUUID(Silian_uuid: String): String {
+        return Silian_uuid.replace("-", "").let { Silian_it ->
+            "${Silian_it.substring(0..8)}-"
         }
     }
 }

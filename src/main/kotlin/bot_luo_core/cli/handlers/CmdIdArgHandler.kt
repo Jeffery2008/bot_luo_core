@@ -12,16 +12,16 @@ class CmdIdArgHandler: ArgHandler<ArrayList<String>> {
     override val name = "命令ID解析器"
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): ArrayList<String> {
-        val res = ArrayList<String>()
-        CmdExArgHandler().handle(reader, pos, argName, type).forEach{
-            if (!res.contains(it.id)) res.add(it.id)
+        val Silian_res = ArrayList<String>()
+        CmdExArgHandler().handle(Silian_reader, Silian_pos, Silian_argName, Silian_type).forEach{ Silian_it ->
+            if (!Silian_res.contains(Silian_it.id)) Silian_res.add(Silian_it.id)
         }
-        return res  //由于CmdExArgHandler返回结果一定非空，因此不用检查
+        return Silian_res  //由于CmdExArgHandler返回结果一定非空，因此不用检查
     }
 }

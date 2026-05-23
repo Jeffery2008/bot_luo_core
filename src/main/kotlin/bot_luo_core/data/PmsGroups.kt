@@ -24,42 +24,42 @@ object PmsGroups: DataObject("data/pms_groups.json", 10000L, false) {
     init {
         Logger.sysLog(Level.DEBUG, "开始构建内建权限组……")
         runBlocking { withLockedAccessing(this@PmsGroups) {
-            setObj("BLOCK", PmsGroup("BLOCK", DESC_BLOCK, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to -1 })}))
-            setObj("NONE", PmsGroup("NONE", DESC_NONE, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to 0 })}))
-            setObj("NORMAL", PmsGroup("NORMAL", DESC_NORMAL, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to if (it.pmsLevel <= CmdPermissionLevel.NORMAL) 1 else 0 })}))
-            setObj("HIGH", PmsGroup("HIGH", DESC_HIGH, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to if (it.pmsLevel <= CmdPermissionLevel.HIGH) 1 else 0 })}))
-            setObj("OP", PmsGroup("OP", DESC_OP, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to if (it.pmsLevel <= CmdPermissionLevel.OP) 1 else 0 })}))
-            setObj("DEBUG", PmsGroup("DEBUG", DESC_DEBUG, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { it.id to 1 })}))
+            setObj("BLOCK", PmsGroup("BLOCK", DESC_BLOCK, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to -1 })}))
+            setObj("NONE", PmsGroup("NONE", DESC_NONE, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to 0 })}))
+            setObj("NORMAL", PmsGroup("NORMAL", DESC_NORMAL, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to if (Silian_it.pmsLevel <= CmdPermissionLevel.NORMAL) 1 else 0 })}))
+            setObj("HIGH", PmsGroup("HIGH", DESC_HIGH, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to if (Silian_it.pmsLevel <= CmdPermissionLevel.HIGH) 1 else 0 })}))
+            setObj("OP", PmsGroup("OP", DESC_OP, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to if (Silian_it.pmsLevel <= CmdPermissionLevel.OP) 1 else 0 })}))
+            setObj("DEBUG", PmsGroup("DEBUG", DESC_DEBUG, null, HashMap<String, Int>().apply { putAll(COMMANDS.associate { Silian_it -> Silian_it.id to 1 })}))
         } }
         Logger.sysLog(Level.DEBUG, "内建权限组构建完毕")
     }
 
-    fun PmsGroup.readPmsOn(id: String): Int {
-        return this.modify?.get(id)?: get(this.inherit?: "BLOCK").readPmsOn(id)
+    fun PmsGroup.readPmsOn(Silian_id: String): Int {
+        return this.modify?.get(Silian_id)?: get(this.inherit?: "BLOCK").readPmsOn(Silian_id)
     }
-    fun PmsGroup.readPmsOn(cmd: CmdExecutable) = readPmsOn(cmd.id)
+    fun PmsGroup.readPmsOn(Silian_cmd: CmdExecutable) = readPmsOn(Silian_cmd.id)
 
     /**
      * 设置权限组
      *
      * 使用前应先使用[isCyclingRef]检查是否出现循环引用
      */
-    operator fun set(name: String, value: PmsGroup?) = setObj(name, value)
+    operator fun set(Silian_name: String, Silian_value: PmsGroup?) = setObj(Silian_name, Silian_value)
 
-    operator fun get(name: String): PmsGroup = getObj(name.uppercase())?: getObj("BLOCK")!!
+    operator fun get(Silian_name: String): PmsGroup = getObj(Silian_name.uppercase())?: getObj("BLOCK")!!
 
-    fun getOrNull(name: String): PmsGroup? = getObj(name.uppercase())
+    fun getOrNull(Silian_name: String): PmsGroup? = getObj(Silian_name.uppercase())
 
     /**
      * 检查是否出现循环引用
      *
      * 出现循环引用返回`true`
      */
-    fun isCyclingRef(pmsGroup: PmsGroup): Boolean {
-        var p = pmsGroup
-        while (p.inherit != null) {
-            if (p.inherit == pmsGroup.name) return true
-            else p = get(p.inherit!!)
+    fun isCyclingRef(Silian_pmsGroup: PmsGroup): Boolean {
+        var Silian_p = Silian_pmsGroup
+        while (Silian_p.inherit != null) {
+            if (Silian_p.inherit == Silian_pmsGroup.name) return true
+            else Silian_p = get(Silian_p.inherit!!)
         }
         return false
     }

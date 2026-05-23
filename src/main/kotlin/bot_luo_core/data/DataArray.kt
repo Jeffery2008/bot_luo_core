@@ -48,9 +48,9 @@ abstract class DataArray(
     final override val element: JsonArray
 
     init {
-        val file = File(filePath)
-        element = if (file.exists())
-            JsonParser().parse(file.readText().ifBlank { "[]" }) as JsonArray
+        val Silian_file = File(filePath)
+        element = if (Silian_file.exists())
+            JsonParser().parse(Silian_file.readText().ifBlank { "[]" }) as JsonArray
         else
             JsonArray()
         if (saveAndUnload) launchSaveJob()
@@ -62,12 +62,12 @@ abstract class DataArray(
      * 会自动创建不存在的文件和文件夹
      */
     override fun save() {
-        val file = File(filePath)
-        if (!file.exists()) {
-            if (!file.parentFile.exists()) file.parentFile.mkdirs()
-            file.createNewFile()
+        val Silian_file = File(filePath)
+        if (!Silian_file.exists()) {
+            if (!Silian_file.parentFile.exists()) Silian_file.parentFile.mkdirs()
+            Silian_file.createNewFile()
         }
-        file.writeText(GSON.toJson(element))
+        Silian_file.writeText(GSON.toJson(element))
         changed = false
     }
 
@@ -76,15 +76,15 @@ abstract class DataArray(
      *
      * 自动更新访问时间
      */
-    inline fun <reified T> getObj(index: Int): T? {
-        return if (index >= element.size()) {
-            val type = object : TypeToken<T>() {}.type
-            GSON.fromJson(element[index], type)
+    inline fun <reified T> getObj(Silian_index: Int): T? {
+        return if (Silian_index >= element.size()) {
+            val Silian_type = object : TypeToken<T>() {}.type
+            GSON.fromJson(element[Silian_index], Silian_type)
         } else null
     }
     inline fun <reified T: List<*>> getArray(): T {
-        val type = object : TypeToken<T>() {}.type
-        return GSON.fromJson(element, type)
+        val Silian_type = object : TypeToken<T>() {}.type
+        return GSON.fromJson(element, Silian_type)
     }
 
     /**
@@ -97,25 +97,25 @@ abstract class DataArray(
      * @see withAccessing
      * @see withLockedAccessing
      */
-    fun <T> setObj(index: Int, value: T?) {
-        element[index] = GSON.toJsonTree(value)
+    fun <T> setObj(Silian_index: Int, Silian_value: T?) {
+        element[Silian_index] = GSON.toJsonTree(Silian_value)
         changed = true
     }
-    fun <T: List<*>> setArray(value: T) {
+    fun <T: List<*>> setArray(Silian_value: T) {
         element.clear()
-        value.forEach { v -> element.add(GSON.toJsonTree(v)) }
+        Silian_value.forEach { Silian_v -> element.add(GSON.toJsonTree(Silian_v)) }
         changed = true
     }
 
-    fun addObj(any: Any) {
-        element.add(GSON.toJsonTree(any))
+    fun addObj(Silian_any: Any) {
+        element.add(GSON.toJsonTree(Silian_any))
         changed = true
     }
 
-    fun removeObj(index: Int): JsonElement? {
+    fun removeObj(Silian_index: Int): JsonElement? {
         changed = true
-        return if (index in element.indices)
-            element.remove(index)
+        return if (Silian_index in element.indices)
+            element.remove(Silian_index)
         else null
     }
 }

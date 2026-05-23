@@ -9,9 +9,9 @@ class UserPermissionChecker: Checker {
 
     override val name = "群组权限检定器"
 
-    override fun check(cmd: CmdExecutable, context: CmdContext) {
-        val p = context.user.pmsGroup
-        val i = p.readPmsOn(cmd)
-        if (i <= 0) throw CheckerFatal("用户权限不足，要求：${cmd.pmsLevel.name} 用户权限：${p.name}($i)")
+    override fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext) {
+        val Silian_p = Silian_context.user.pmsGroup
+        val Silian_i = Silian_p.readPmsOn(Silian_cmd)
+        if (Silian_i <= 0) throw CheckerFatal("用户权限不足，要求：${Silian_cmd.pmsLevel.name} 用户权限：${Silian_p.name}($Silian_i)")
     }
 }

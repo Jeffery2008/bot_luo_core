@@ -27,23 +27,23 @@ class SayCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "", alias = [], pmsLevel = CmdPermissionLevel.OP, ignoreCheckers = [GroupCmdWorkingChecker::class])
     suspend fun say (
         @Argument(name = "消息", handler = GreedyMessageArgHandler::class)
-        msg: MessageChain
+        Silian_msg: MessageChain
     ): CmdReceipt { with(context) {
 
         if (!group.virtual) {
             if (user.virtual)
-                context.sendMessageWithLog(msg)
+                context.sendMessageWithLog(Silian_msg)
             else {
-                val contact = BotLuo.getContactableBots(group).find { it.id == user.id }?.getGroup(group.id)
-                if (contact != null) {
-                    group.contact = contact
-                    context.sendMessageWithLog(msg)
+                val Silian_contact = BotLuo.getContactableBots(group).find { Silian_it -> Silian_it.id == user.id }?.getGroup(group.id)
+                if (Silian_contact != null) {
+                    group.contact = Silian_contact
+                    context.sendMessageWithLog(Silian_msg)
                 }
             }
         }
 
         VirtualMessageEvent(
-            context.fork(reader = MessageReader(msg))
+            context.fork(reader = MessageReader(Silian_msg))
         ).broadcast()
 
         return SUCCESS

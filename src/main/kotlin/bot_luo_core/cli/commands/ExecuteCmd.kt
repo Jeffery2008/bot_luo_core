@@ -31,39 +31,39 @@ class ExecuteCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "", alias = [], pmsLevel = CmdPermissionLevel.OP, ignoreCheckers = [UserCmdParallelExecutingChecker::class])
     fun run (
         @Argument("子命令", handler = ExecuteArgHandler::class)
-        contexts: ArrayList<CmdContext>
+        Silian_contexts: ArrayList<CmdContext>
     ): CmdReceipt {
-        if (contexts.size > MAX_CONTEXTS) {
-            context.print("选择的上下文数量超过限制值(${contexts.size}:$MAX_CONTEXTS)")
+        if (Silian_contexts.size > MAX_CONTEXTS) {
+            context.print("选择的上下文数量超过限制值(${Silian_contexts.size}:$MAX_CONTEXTS)")
             return FATAL
         }
-        val mcb = MessageChainBuilder()
-        mcb.add ("执行输出 ——\n\n")
-        var success = 0
-        var outputNum = 0
-        for (ctx in contexts) {
+        val Silian_mcb = MessageChainBuilder()
+        Silian_mcb.add ("执行输出 ——\n\n")
+        var Silian_success = 0
+        var Silian_outputNum = 0
+        for (Silian_ctx in Silian_contexts) {
             try {
-                CmdHandler.execute(ctx)
-                success++
-                val output = ctx.getOutput()
-                if (!output.isContentEmpty()) {
-                    outputNum++
-                    mcb.add ("[I]-U(${ctx.user.id})-G(${ctx.group.id}):{\n")
-                    mcb.add (output)
-                    mcb.add ("\n}\n")
+                CmdHandler.execute(Silian_ctx)
+                Silian_success++
+                val Silian_output = Silian_ctx.getOutput()
+                if (!Silian_output.isContentEmpty()) {
+                    Silian_outputNum++
+                    Silian_mcb.add ("[I]-U(${Silian_ctx.user.id})-G(${Silian_ctx.group.id}):{\n")
+                    Silian_mcb.add (Silian_output)
+                    Silian_mcb.add ("\n}\n")
                 }
-            } catch (e: CliException) {
-                val output = e.output
-                if (!output.isContentEmpty()) {
-                    outputNum++
-                    mcb.add ("[E]-U(${ctx.user.id})-G(${ctx.group.id}):{\n")
-                    mcb.add (output)
-                    mcb.add ("\n}\n")
+            } catch (Silian_e: CliException) {
+                val Silian_output = Silian_e.output
+                if (!Silian_output.isContentEmpty()) {
+                    Silian_outputNum++
+                    Silian_mcb.add ("[E]-U(${Silian_ctx.user.id})-G(${Silian_ctx.group.id}):{\n")
+                    Silian_mcb.add (Silian_output)
+                    Silian_mcb.add ("\n}\n")
                 }
             }
         }
-        if (outputNum > 0) context.print(mcb.build())
-        if (success == 0) return FATAL
+        if (Silian_outputNum > 0) context.print(Silian_mcb.build())
+        if (Silian_success == 0) return FATAL
         return SUCCESS
     }
 
@@ -77,63 +77,63 @@ class ExecuteArgHandler: ArgHandler<ArrayList<CmdContext>> {
     override val name = "execute子命令参数解析器"
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): ArrayList<CmdContext> {
-        if (context == null) throw ContextNeeded(pos, argName)
-        reader.skipWhitespace()
-        val users = arrayListOf(context.user)
-        val groups = arrayListOf(context.group)
-        var time = context.time
-        while (reader.canRead()) {
-            when(val sub = reader.readString()) {
+        if (Silian_context == null) throw ContextNeeded(Silian_pos, Silian_argName)
+        Silian_reader.skipWhitespace()
+        val Silian_users = arrayListOf(Silian_context.user)
+        val Silian_groups = arrayListOf(Silian_context.group)
+        var Silian_time = Silian_context.time
+        while (Silian_reader.canRead()) {
+            when(val Silian_sub = Silian_reader.readString()) {
                 "as" -> {
-                    users.clear()
-                    reader.skipWhitespace()
-                    if (reader.canRead()) {
-                        if (reader.isMultipleStringStart(reader.peek())) {
-                            for (m in reader.readMultipleMessage()) {
-                                users.addAll(MultiUserArgHandler().handle(MessageReader(m), pos, "用户", type, context))
+                    Silian_users.clear()
+                    Silian_reader.skipWhitespace()
+                    if (Silian_reader.canRead()) {
+                        if (Silian_reader.isMultipleStringStart(Silian_reader.peek())) {
+                            for (Silian_m in Silian_reader.readMultipleMessage()) {
+                                Silian_users.addAll(MultiUserArgHandler().handle(MessageReader(Silian_m), Silian_pos, "用户", Silian_type, Silian_context))
                             }
                         } else {
-                            users.addAll(MultiUserArgHandler().handle(reader, pos, "用户", type, context))
+                            Silian_users.addAll(MultiUserArgHandler().handle(Silian_reader, Silian_pos, "用户", Silian_type, Silian_context))
                         }
-                    } else throw NoMoreArg(pos, "<用户...>")
+                    } else throw NoMoreArg(Silian_pos, "<用户...>")
                 }
                 "in" -> {
-                    groups.clear()
-                    reader.skipWhitespace()
-                    if (reader.canRead()) {
-                        if (reader.isMultipleStringStart(reader.peek())) {
-                            for (m in reader.readMultipleMessage()) {
-                                groups.addAll(MultiGroupArgHandler().handle(MessageReader(m), pos, "群组", type, context))
+                    Silian_groups.clear()
+                    Silian_reader.skipWhitespace()
+                    if (Silian_reader.canRead()) {
+                        if (Silian_reader.isMultipleStringStart(Silian_reader.peek())) {
+                            for (Silian_m in Silian_reader.readMultipleMessage()) {
+                                Silian_groups.addAll(MultiGroupArgHandler().handle(MessageReader(Silian_m), Silian_pos, "群组", Silian_type, Silian_context))
                             }
                         } else {
-                            groups.addAll(MultiGroupArgHandler().handle(reader, pos, "群组", type, context))
+                            Silian_groups.addAll(MultiGroupArgHandler().handle(Silian_reader, Silian_pos, "群组", Silian_type, Silian_context))
                         }
-                    } else throw NoMoreArg(pos, "<群组...>")
+                    } else throw NoMoreArg(Silian_pos, "<群组...>")
                 }
                 "at" -> {
-                    reader.skipWhitespace()
-                    time = TimeArgHandler().handle(reader, pos, argName, type, context)
+                    Silian_reader.skipWhitespace()
+                    Silian_time = TimeArgHandler().handle(Silian_reader, Silian_pos, Silian_argName, Silian_type, Silian_context)
                 }
                 "run" -> {
-                    reader.skipWhitespace()
-                    val cmd = reader.readRemainingMessage()
-                    if (cmd.isContentEmpty()) throw NoMoreArg(pos, "<命令>")
-                    val res = ArrayList<CmdContext>()
-                    for (u in users) for (g in groups) {
-                        res.add(context.fork(reader = MessageReader(cmd),user = u, group = g, time = time))
+                    Silian_reader.skipWhitespace()
+                    val Silian_cmd = Silian_reader.readRemainingMessage()
+                    if (Silian_cmd.isContentEmpty()) throw NoMoreArg(Silian_pos, "<命令>")
+                    val Silian_res = ArrayList<CmdContext>()
+                    for (Silian_u in Silian_users) for (Silian_g in Silian_groups) {
+                        Silian_res.add(Silian_context.fork(Silian_reader = MessageReader(Silian_cmd),user = Silian_u, group = Silian_g, Silian_time = Silian_time))
                     }
-                    return res
+                    return Silian_res
                 }
-                else -> throw HandlerFatal(sub, argName, pos, type)
+                else -> throw HandlerFatal(Silian_sub, Silian_argName, Silian_pos, Silian_type)
             }
-            reader.skipWhitespace()
+            Silian_reader.skipWhitespace()
         }
-        throw UncompletedContent(pos, argName, "缺少run子命令")
+        throw UncompletedContent(Silian_pos, Silian_argName, "缺少run子命令")
     }
 }

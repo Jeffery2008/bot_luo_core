@@ -26,19 +26,19 @@ class UserCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "in", alias = [], pmsLevel = CmdPermissionLevel.OP, title = "所在群组")
     fun userIn(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        user: User,
+        Silian_user: User,
         @Argument(name = "限定群组", multiValued = true, required = false, handler = MultiGroupArgHandler::class)
-        groupsIn: ArrayList<Group>?
+        Silian_groupsIn: ArrayList<Group>?
     ): CmdReceipt {
-        val groups = groupsIn ?: GroupTags.readGroupTag("#all") ?: arrayListOf(context.group)
-        val table = TableBuilder(4)
-        table.th("所在群组 —— ${user.name}(${user.id})").br()
-        for (g in groups) {
-            val group = (BotLuo.getMiraiContact(g) ?: continue) as net.mamoe.mirai.contact.Group
-            if (group.contains(user.id))
-                table.tr("${group.name}(${group.id})")
+        val Silian_groups = Silian_groupsIn ?: GroupTags.readGroupTag("#all") ?: arrayListOf(context.group)
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("所在群组 —— ${Silian_user.name}(${Silian_user.id})").br()
+        for (Silian_g in Silian_groups) {
+            val Silian_group = (BotLuo.getMiraiContact(Silian_g) ?: continue) as net.mamoe.mirai.contact.Group
+            if (Silian_group.contains(Silian_user.id))
+                Silian_table.tr("${Silian_group.name}(${Silian_group.id})")
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 }

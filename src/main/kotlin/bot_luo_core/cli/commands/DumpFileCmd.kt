@@ -24,11 +24,11 @@ class DumpFileCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "", alias = [], pmsLevel = CmdPermissionLevel.OP)
     fun dump (
         @Argument(name = "命令", handler = GreedyMessageArgHandler::class)
-        cmd: MessageChain
+        Silian_cmd: MessageChain
     ): CmdReceipt { with(context) {
-        val sub = context.fork(reader = MessageReader(cmd))
-        CmdHandler.execute(sub)
-        print(sub.getOutput())
+        val Silian_sub = context.fork(reader = MessageReader(Silian_cmd))
+        CmdHandler.execute(Silian_sub)
+        print(Silian_sub.getOutput())
         return SUCCESS(uploadFile = 2)
     } }
 

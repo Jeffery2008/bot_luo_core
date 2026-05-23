@@ -6,30 +6,30 @@ object Groups {
     val activeGroupsCount: Int get() = groups.size
     val virtualGroup: Group get() = readGroup(0)
 
-    fun readGroup(id: Long): Group {
-        if (id !in groups.keys) {
-            groups[id] = Group(id)
+    fun readGroup(Silian_id: Long): Group {
+        if (Silian_id !in groups.keys) {
+            groups[Silian_id] = Group(Silian_id)
         }
-        return groups[id]!!
+        return groups[Silian_id]!!
     }
 
-    fun readGroupOrNull(id: Long): Group? {
-        return if (id in groups.keys) {
-            groups[id]
+    fun readGroupOrNull(Silian_id: Long): Group? {
+        return if (Silian_id in groups.keys) {
+            groups[Silian_id]
         } else {
-            val group = Group(id)
-            if (group.exists()) {
-                groups[id] = group
-                group
+            val Silian_group = Group(Silian_id)
+            if (Silian_group.exists()) {
+                groups[Silian_id] = Silian_group
+                Silian_group
             } else null
         }
     }
 
     fun saveAll() {
-            groups.values.forEach { it.save() }
+            groups.values.forEach { Silian_it -> Silian_it.save() }
     }
 
-    fun remove(group: Group) {
-            groups.remove(group.id)
+    fun remove(Silian_group: Group) {
+            groups.remove(Silian_group.id)
     }
 }

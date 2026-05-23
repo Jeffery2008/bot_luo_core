@@ -38,15 +38,15 @@ class ControlCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "m", alias = [], pmsLevel = CmdPermissionLevel.OP, title = "查看映射")
     fun map (
         @Argument(name = "群组", required = false, multiValued = true, handler = MultiGroupArgHandler::class)
-        groupsIn: Collection<Group>?
+        Silian_groupsIn: Collection<Group>?
     ): CmdReceipt {
-        val groups = groupsIn ?: listOf(context.group)
-        val table = TableBuilder(4)
-        table.prettyLines("伯特映射 ——", groups) { group, builder ->
-            val bot = BotLuo.getMainBot(group.id)
-            builder.td("${group.name}(${group.id})").td("${bot?.nick}(${bot?.id})")
+        val Silian_groups = Silian_groupsIn ?: listOf(context.group)
+        val Silian_table = TableBuilder(4)
+        Silian_table.prettyLines("伯特映射 ——", Silian_groups) { Silian_group, Silian_builder ->
+            val Silian_bot = BotLuo.getMainBot(Silian_group.id)
+            Silian_builder.td("${Silian_group.name}(${Silian_group.id})").td("${Silian_bot?.nick}(${Silian_bot?.id})")
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 

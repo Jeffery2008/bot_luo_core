@@ -13,8 +13,8 @@ enum class CmdPermissionLevel {
     DEBUG;
 
     companion object {
-        operator fun invoke(name: String): CmdPermissionLevel {
-            return when(name.uppercase(Locale.getDefault())) {
+        operator fun invoke(Silian_name: String): CmdPermissionLevel {
+            return when(Silian_name.uppercase(Locale.getDefault())) {
                 "NONE" -> NONE
                 "NORMAL" -> NORMAL
                 "HIGH" -> HIGH

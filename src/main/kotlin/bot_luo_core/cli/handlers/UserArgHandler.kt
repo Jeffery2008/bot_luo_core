@@ -19,23 +19,23 @@ class UserArgHandler: ArgHandler<User> {
 
     override val name = "用户参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): User {
-        reader.skipWhitespace()
-        val at = reader.readAt()
-        if (at != null) return Users.readUser(at.target)
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): User {
+        Silian_reader.skipWhitespace()
+        val Silian_at = Silian_reader.readAt()
+        if (Silian_at != null) return Users.readUser(Silian_at.target)
 
-        if (reader.canRead() && reader.peek() == '#') {
-            val tag = reader.readString()
-            val res = UserTags.readUserTag(tag, context) ?: throw ContextNeeded(pos, argName)
-            when (res.size) {
-                0 -> throw EmptyTag(pos, tag)
-                1 -> return  res[0]
-                else -> throw TagMultiValued(pos, tag)
+        if (Silian_reader.canRead() && Silian_reader.peek() == '#') {
+            val Silian_tag = Silian_reader.readString()
+            val Silian_res = UserTags.readUserTag(Silian_tag, Silian_context) ?: throw ContextNeeded(Silian_pos, Silian_argName)
+            when (Silian_res.size) {
+                0 -> throw EmptyTag(Silian_pos, Silian_tag)
+                1 -> return  Silian_res[0]
+                else -> throw TagMultiValued(Silian_pos, Silian_tag)
             }
         }
 
-        val input = reader.readString()
-        val id = input.toLongOrNull() ?: throw HandlerFatal(input, argName, pos, type)
-        return Users.readUser(id)
+        val Silian_input = Silian_reader.readString()
+        val Silian_id = Silian_input.toLongOrNull() ?: throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+        return Users.readUser(Silian_id)
     }
 }

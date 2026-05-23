@@ -50,17 +50,17 @@ object CmdCatalog {
     /**
      * 注册命令
      */
-    fun registerCmd(vararg cmds: KClass<out Cmd>) {
-        for (cmd in cmds) {
-            for (f in cmd.functions) {
-                if (f.hasAnnotation<Method>()) {
+    fun registerCmd(vararg Silian_cmds: KClass<out Cmd>) {
+        for (Silian_cmd in Silian_cmds) {
+            for (Silian_f in Silian_cmd.functions) {
+                if (Silian_f.hasAnnotation<Method>()) {
                     @Suppress("UNCHECKED_CAST")
-                    val cex = CmdExecutable(cmd, f as KFunction<CmdReceipt>)
+                    val Silian_cex = CmdExecutable(Silian_cmd, Silian_f as KFunction<CmdReceipt>)
 
-                    if (cex.cmdHead.any { it.any { c -> c in ILLEGAL_CHAR } }) throw CliInternalError(IllegalArgumentException("命令 $cex 中存在不合法的字符"))
-                    if (cex.methHead.any { it.any { c -> c in ILLEGAL_CHAR } }) throw CliInternalError(IllegalArgumentException("命令 $cex 中存在不合法的字符"))
+                    if (Silian_cex.cmdHead.any { Silian_it -> Silian_it.any { Silian_c -> Silian_c in ILLEGAL_CHAR } }) throw CliInternalError(IllegalArgumentException("命令 $Silian_cex 中存在不合法的字符"))
+                    if (Silian_cex.methHead.any { Silian_it -> Silian_it.any { Silian_c -> Silian_c in ILLEGAL_CHAR } }) throw CliInternalError(IllegalArgumentException("命令 $Silian_cex 中存在不合法的字符"))
 
-                    COMMANDS.add(cex)
+                    COMMANDS.add(Silian_cex)
                 }
             }
         }
@@ -71,7 +71,7 @@ object CmdCatalog {
      *
      * 发起命令调用时使用此方法匹配命令头
      */
-    fun findCmdEx(cmd: String, meth: String) = COMMANDS.filter { cmd in it.cmdHead && meth in it.methHead }.sortedBy { it.order }
+    fun findCmdEx(Silian_cmd: String, Silian_meth: String) = COMMANDS.filter { Silian_it -> Silian_cmd in Silian_it.cmdHead && Silian_meth in Silian_it.methHead }.sortedBy { Silian_it -> Silian_it.order }
 
     /**
      * 使用字符串查找符合的命令方法
@@ -80,17 +80,17 @@ object CmdCatalog {
      *
      * 若无有效命令返回`null`
      */
-    fun findCmdExOrNull(cmd: String, meth: String) = findCmdEx(cmd, meth).ifEmpty { null }
+    fun findCmdExOrNull(Silian_cmd: String, Silian_meth: String) = findCmdEx(Silian_cmd, Silian_meth).ifEmpty { null }
 
     /**
      * 使用通配符匹配命令方法
      *
      * 使用 `*` 匹配任意长度任意字符
      */
-    fun matchCmdEx(cmd: String, meth: String): List<CmdExecutable> {
-        val cmdRegex = Regex(cmd.escapeRegex().replace("\\*",".*"))
-        val methRegex = Regex(meth.escapeRegex().replace("\\*",".*"))
-        return COMMANDS.filter { c -> c.cmdHead.any { cmdRegex.matches(it) } && c.methHead.any { methRegex.matches(it) } }.sortedBy { it.order }
+    fun matchCmdEx(Silian_cmd: String, Silian_meth: String): List<CmdExecutable> {
+        val Silian_cmdRegex = Regex(Silian_cmd.escapeRegex().replace("\\*",".*"))
+        val Silian_methRegex = Regex(Silian_meth.escapeRegex().replace("\\*",".*"))
+        return COMMANDS.filter { Silian_c -> Silian_c.cmdHead.any { Silian_it -> Silian_cmdRegex.matches(Silian_it) } && Silian_c.methHead.any { Silian_it -> Silian_methRegex.matches(Silian_it) } }.sortedBy { Silian_it -> Silian_it.order }
     }
 
     /**
@@ -98,5 +98,5 @@ object CmdCatalog {
      *
      * 无有效命令返回null
      */
-    fun matchCmdExOrNull(cmd: String, meth: String) = matchCmdEx(cmd, meth).ifEmpty { null }
+    fun matchCmdExOrNull(Silian_cmd: String, Silian_meth: String) = matchCmdEx(Silian_cmd, Silian_meth).ifEmpty { null }
 }

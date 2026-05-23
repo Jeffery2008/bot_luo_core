@@ -49,28 +49,28 @@ class Group internal constructor(
         get() = getObj("mutedCheckers")?: Config.MUTED_CHECKERS
         set(value) = setObj("mutedCheckers", value)
 
-    fun getCmdWorking(id: String): Boolean {
-        return readCmdData(id).working ?: false //群组默认关闭
+    fun getCmdWorking(Silian_id: String): Boolean {
+        return readCmdData(Silian_id).working ?: false //群组默认关闭
     }
-    fun getCmdWorking(cmd: CmdExecutable): Boolean {
-        return readCmdData(cmd).working ?: false //群组默认关闭
-    }
-
-    fun setCmdWorking(id: String, value: Boolean) {
-        return writeCmdData(id, readCmdData(id).apply { working = value })
+    fun getCmdWorking(Silian_cmd: CmdExecutable): Boolean {
+        return readCmdData(Silian_cmd).working ?: false //群组默认关闭
     }
 
-    fun setCmdWorking(cmd: CmdExecutable, value: Boolean) {
-        return writeCmdData(cmd, readCmdData(cmd).apply { working = value })
+    fun setCmdWorking(Silian_id: String, Silian_value: Boolean) {
+        return writeCmdData(Silian_id, readCmdData(Silian_id).apply { working = Silian_value })
     }
 
-    inline fun withServeBot(pms: MemberPermission = MemberPermission.MEMBER, action: (contact: Group)->Unit): Boolean {
+    fun setCmdWorking(Silian_cmd: CmdExecutable, Silian_value: Boolean) {
+        return writeCmdData(Silian_cmd, readCmdData(Silian_cmd).apply { working = Silian_value })
+    }
+
+    inline fun withServeBot(Silian_pms: MemberPermission = MemberPermission.MEMBER, Silian_action: (contact: Group)->Unit): Boolean {
         if (virtual) return false
-        val contact = if (bot == null) BotLuo.getContactableBots(this).map { it.getGroup(id) }.filter { it != null && it.botPermission >= pms }.randomOrNull()
+        val Silian_contact = if (bot == null) BotLuo.getContactableBots(this).map { Silian_it -> Silian_it.getGroup(id) }.filter { Silian_it -> Silian_it != null && Silian_it.botPermission >= Silian_pms }.randomOrNull()
         else bot?.getGroup(id)
-        return if (contact == null) false
+        return if (Silian_contact == null) false
         else {
-            action(contact)
+            Silian_action(Silian_contact)
             true
         }
     }

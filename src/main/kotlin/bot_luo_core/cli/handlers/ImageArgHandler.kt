@@ -11,7 +11,7 @@ import kotlin.reflect.KType
 class ImageArgHandler: ArgHandler<Image> {
     override val name: String = "图片参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): Image {
-        return reader.readImage()?: throw HandlerFatal(reader.readMessage().content, argName, pos, type)
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): Image {
+        return Silian_reader.readImage()?: throw HandlerFatal(Silian_reader.readMessage().content, Silian_argName, Silian_pos, Silian_type)
     }
 }

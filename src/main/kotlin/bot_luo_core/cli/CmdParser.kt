@@ -23,21 +23,21 @@ class CmdParser(private val reader: MessageReader) {
     val cmdExList: List<CmdExecutable>
 
     init {
-        val cmdName: String
-        val methName: String
+        val Silian_cmdName: String
+        val Silian_methName: String
         reader.skipWhitespace()
         if (reader.peek() in CMD_PREFIX) reader.skip()
         if (reader.canRead() && reader.isWhitespace(reader.peek())) reader.skip()
-        val head = reader.readStringUntilWhiteSpace()
-        val index = head.indexOf("-")
-        if (index == -1) {
-            cmdName = head
-            methName = ""
+        val Silian_head = reader.readStringUntilWhiteSpace()
+        val Silian_index = Silian_head.indexOf("-")
+        if (Silian_index == -1) {
+            Silian_cmdName = Silian_head
+            Silian_methName = ""
         } else {
-            cmdName = head.substring(0, index)
-            methName = head.substring(index + 1)
+            Silian_cmdName = Silian_head.substring(0, Silian_index)
+            Silian_methName = Silian_head.substring(Silian_index + 1)
         }
-        cmdExList = CmdCatalog.findCmdExOrNull(cmdName, methName) ?: throw NoCmdFound(head, pos)
+        cmdExList = CmdCatalog.findCmdExOrNull(Silian_cmdName, Silian_methName) ?: throw NoCmdFound(Silian_head, pos)
         argPos = reader.getCursor()
     }
 
@@ -46,44 +46,44 @@ class CmdParser(private val reader: MessageReader) {
     }
 
     fun finish() {
-        val pos = reader.getCursor()
-        val rem = reader.readRemainingMessage()
-        if (!rem.isContentBlank()) throw SurplusArg(pos, rem.content)
+        val Silian_pos = reader.getCursor()
+        val Silian_rem = reader.readRemainingMessage()
+        if (!Silian_rem.isContentBlank()) throw SurplusArg(Silian_pos, Silian_rem.content)
     }
 
     @Throws(CmdParseFatal::class)
-    fun parse(param: Argument, targetType: KType, context: CmdContext): Any? {
+    fun parse(Silian_param: Argument, Silian_targetType: KType, Silian_context: CmdContext): Any? {
         reader.skipWhitespace()
-        val pos = reader.getCursor()
+        val Silian_pos = reader.getCursor()
         if (reader.canRead()) {
-            val ins = param.handler.createInstance()
-            if (param.literal) {
-                return LiteralArgHandler().handle(reader, pos, param.name, targetType, context)
-            } else if (param.multiValued) {
-                val res = ArrayList<Any?>()
+            val Silian_ins = Silian_param.handler.createInstance()
+            if (Silian_param.literal) {
+                return LiteralArgHandler().handle(reader, Silian_pos, Silian_param.name, Silian_targetType, Silian_context)
+            } else if (Silian_param.multiValued) {
+                val Silian_res = ArrayList<Any?>()
                 if (reader.isMultipleStringStart(reader.peek())) {
-                    for (m in reader.readMultipleMessage()) {
-                        val value = ins.handle(MessageReader(m), pos, param.name, targetType.arguments[0].type, context)
-                        if (ins.multiValued) {
-                            res.addAll(value as Collection<Any?>)
+                    for (Silian_m in reader.readMultipleMessage()) {
+                        val Silian_value = Silian_ins.handle(MessageReader(Silian_m), Silian_pos, Silian_param.name, Silian_targetType.arguments[0].type, Silian_context)
+                        if (Silian_ins.multiValued) {
+                            Silian_res.addAll(Silian_value as Collection<Any?>)
                         } else {
-                            res.add(value)
+                            Silian_res.add(Silian_value)
                         }
                     }
                 } else {
-                    val value = ins.handle(reader, pos, param.name, targetType.arguments[0].type, context)
-                    if (ins.multiValued) {
-                        res.addAll(value as Collection<Any?>)
+                    val Silian_value = Silian_ins.handle(reader, Silian_pos, Silian_param.name, Silian_targetType.arguments[0].type, Silian_context)
+                    if (Silian_ins.multiValued) {
+                        Silian_res.addAll(Silian_value as Collection<Any?>)
                     } else {
-                        res.add(value)
+                        Silian_res.add(Silian_value)
                     }
                 }
-                return res
+                return Silian_res
             } else {
-                return ins.handle(reader, pos, param.name, targetType, context)
+                return Silian_ins.handle(reader, Silian_pos, Silian_param.name, Silian_targetType, Silian_context)
             }
-        } else if (!param.required) {
+        } else if (!Silian_param.required) {
             return null
-        } else throw NoMoreArg(pos, formatParameter(param))
+        } else throw NoMoreArg(Silian_pos, formatParameter(Silian_param))
     }
 }

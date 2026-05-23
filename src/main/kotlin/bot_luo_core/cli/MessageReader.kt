@@ -20,126 +20,126 @@ class MessageReader(val original: MessageChain) {
     private val string = original.content
 
     init {
-        var i = 0
-        for (m in original) {
-            index.add(IndexedMessage(i,i+m.content.length,m))
-            i += m.content.length
+        var Silian_i = 0
+        for (Silian_m in original) {
+            index.add(IndexedMessage(Silian_i,Silian_i+Silian_m.content.length,Silian_m))
+            Silian_i += Silian_m.content.length
         }
     }
 
     fun getTotalLen() = string.length
 
-    fun setCursor(c: Int) { cursor = c }
+    fun setCursor(Silian_c: Int) { cursor = Silian_c }
     fun getCursor() = cursor
 
     fun canRead() = canRead(1)
-    fun canRead(len: Int): Boolean = cursor + len <= string.length
+    fun canRead(Silian_len: Int): Boolean = cursor + Silian_len <= string.length
 
     fun peek() = string[cursor]
-    fun peek(offset: Int) = string[cursor+offset]
+    fun peek(Silian_offset: Int) = string[cursor+Silian_offset]
 
     fun skip() { cursor++ }
-    fun skip(len: Int) { cursor+=len }
+    fun skip(Silian_len: Int) { cursor+=Silian_len }
     fun skipWhitespace() {
         while (canRead() && Character.isWhitespace(peek())) {
             skip()
         }
     }
-    fun isWhitespace(c: Char) = Character.isWhitespace(c)
+    fun isWhitespace(Silian_c: Char) = Character.isWhitespace(Silian_c)
     fun read() = string[cursor++]
 
     fun getRead() = string.substring(0,cursor)
     fun getRemaining() = string.substring(cursor)
     fun readRemaining(): String {
-        val str = getRemaining()
+        val Silian_str = getRemaining()
         setCursor(getTotalLen())
-        return str
+        return Silian_str
     }
     fun getRemainingMessage(): Message {
-        val im = index[getIndex()]
-        val mcb = MessageChainBuilder()
-        val c = cursor
-        if (im.message is PlainText) {
-            mcb.add(im.message.content.substring(cursor-im.index))
-            cursor = im.next
+        val Silian_im = index[getIndex()]
+        val Silian_mcb = MessageChainBuilder()
+        val Silian_c = cursor
+        if (Silian_im.message is PlainText) {
+            Silian_mcb.add(Silian_im.message.content.substring(cursor-Silian_im.index))
+            cursor = Silian_im.next
         }
         while (canRead()) {
-            mcb.add(readMessage())
+            Silian_mcb.add(readMessage())
         }
-        cursor = c
-        return mcb.build()
+        cursor = Silian_c
+        return Silian_mcb.build()
     }
     fun readRemainingMessage(): MessageChain {
-        val im = index.getOrNull(getIndex())?: return EmptyMessageChain
-        val mcb = MessageChainBuilder()
-        if (im.message is PlainText) {
-            mcb.add(im.message.content.substring(cursor-im.index))
-            cursor = im.next
+        val Silian_im = index.getOrNull(getIndex())?: return EmptyMessageChain
+        val Silian_mcb = MessageChainBuilder()
+        if (Silian_im.message is PlainText) {
+            Silian_mcb.add(Silian_im.message.content.substring(cursor-Silian_im.index))
+            cursor = Silian_im.next
         }
         while (canRead()) {
-            mcb.add(readMessage())
+            Silian_mcb.add(readMessage())
         }
-        return mcb.build()
+        return Silian_mcb.build()
     }
 
-    fun readStringUntil(terminator: Char): String {
-        val result = StringBuilder()
-        var escaped = false
+    fun readStringUntil(Silian_terminator: Char): String {
+        val Silian_result = StringBuilder()
+        var Silian_escaped = false
         while (canRead()) {
-            val c = read()
-            if (escaped) {
-                escaped = if (c == terminator || c == '\\') {
-                    result.append(c)
+            val Silian_c = read()
+            if (Silian_escaped) {
+                Silian_escaped = if (Silian_c == Silian_terminator || Silian_c == '\\') {
+                    Silian_result.append(Silian_c)
                     false
                 } else {
                     setCursor(getCursor() - 1)
                     throw SyntaxError(getCursor(), "无效的转义")
                 }
-            } else if (c == '\\') {
-                escaped = true
-            } else if (c == terminator) {
-                return result.toString()
+            } else if (Silian_c == '\\') {
+                Silian_escaped = true
+            } else if (Silian_c == Silian_terminator) {
+                return Silian_result.toString()
             } else {
-                result.append(c)
+                Silian_result.append(Silian_c)
             }
         }
         throw SyntaxError( getCursor(), "无效的输入")
     }
 
     fun readStringUntilWhiteSpace(): String {
-        val result = StringBuilder()
+        val Silian_result = StringBuilder()
         while (canRead()) {
             if (!Character.isWhitespace(peek()) && index[getIndex()].message is PlainText)
-                result.append(read())
+                Silian_result.append(read())
             else
                 break
         }
-        return result.toString()
+        return Silian_result.toString()
     }
 
     fun readUnquotedString(): String {
-        val start = cursor
+        val Silian_start = cursor
         while (canRead() && isAllowedInUnquotedString(peek()) && index[getIndex()].message is PlainText) {
             skip()
         }
-        return string.substring(start, cursor)
+        return string.substring(Silian_start, cursor)
     }
 
     fun readSingleMultiUnquotedString(): String {
-        val start = cursor
+        val Silian_start = cursor
         while (canRead() && isAllowedInSingleMultiUnquotedString(peek()) && index[getIndex()].message is PlainText) {
             skip()
         }
-        return string.substring(start, cursor)
+        return string.substring(Silian_start, cursor)
     }
 
     fun readSingleMultiUnquotedMessage(): Message {
         return if (index[getIndex()].message is PlainText) {
-            val start = cursor
+            val Silian_start = cursor
             while (canRead() && isAllowedInSingleMultiUnquotedString(peek())) {
                 skip()
             }
-            string.substring(start, cursor).toPlainText()
+            string.substring(Silian_start, cursor).toPlainText()
         } else {
             readMessage()
         }
@@ -149,22 +149,22 @@ class MessageReader(val original: MessageChain) {
         if (!canRead()) {
             return ""
         }
-        val next = peek()
-        if (!isQuotedStringStart(next)) {
+        val Silian_next = peek()
+        if (!isQuotedStringStart(Silian_next)) {
             throw SyntaxError( getCursor(), "非法的引用字符串头")
         }
         skip()
-        return readStringUntil(next)
+        return readStringUntil(Silian_next)
     }
 
     fun readString(): String {
         if (!canRead()) {
             return ""
         }
-        val next = peek()
-        if (isQuotedStringStart(next)) {
+        val Silian_next = peek()
+        if (isQuotedStringStart(Silian_next)) {
             skip()
-            return readStringUntil(next)
+            return readStringUntil(Silian_next)
         }
         return readUnquotedString()
     }
@@ -173,10 +173,10 @@ class MessageReader(val original: MessageChain) {
         if (!canRead()) {
             return ""
         }
-        val next = peek()
-        if (isQuotedStringStart(next)) {
+        val Silian_next = peek()
+        if (isQuotedStringStart(Silian_next)) {
             skip()
-            return readStringUntil(next)
+            return readStringUntil(Silian_next)
         }
         return readSingleMultiUnquotedString()
     }
@@ -185,18 +185,18 @@ class MessageReader(val original: MessageChain) {
         if (!canRead()) {
             return "".toPlainText()
         }
-        val next = peek()
-        if (isQuotedStringStart(next)) {
+        val Silian_next = peek()
+        if (isQuotedStringStart(Silian_next)) {
             skip()
-            return readStringUntil(next).toPlainText()
+            return readStringUntil(Silian_next).toPlainText()
         }
         return readSingleMultiUnquotedMessage()
     }
 
     private fun getIndex(): Int {
-        var i = 0
-        while (index.size > i && index[i].next <= cursor) i++
-        return i
+        var Silian_i = 0
+        while (index.size > Silian_i && index[Silian_i].next <= cursor) Silian_i++
+        return Silian_i
     }
 
     /**
@@ -205,8 +205,8 @@ class MessageReader(val original: MessageChain) {
      * 不影响cursor
      */
     fun peekMessage(): Message {
-        val i = getIndex()
-        return index[i].message
+        val Silian_i = getIndex()
+        return index[Silian_i].message
     }
 
     /**
@@ -215,16 +215,16 @@ class MessageReader(val original: MessageChain) {
      * 读取成功会将cursor移动到下一个SingleMessage开头
      */
     fun readMessage(): Message {
-        val i = getIndex()
-        cursor = index[i].next
-        return index[i].message
+        val Silian_i = getIndex()
+        cursor = index[Silian_i].next
+        return index[Silian_i].message
     }
 
     private inline fun <reified T: Message> readTypedMessage(): T? {
-        val i = getIndex()
-        return if (index[i].message is T) {
-            cursor = index[i].next
-            index[i].message as T
+        val Silian_i = getIndex()
+        return if (index[Silian_i].message is T) {
+            cursor = index[Silian_i].next
+            index[Silian_i].message as T
         } else null
     }
 
@@ -243,11 +243,11 @@ class MessageReader(val original: MessageChain) {
      * @throws CmdSyntaxException
      */
     fun readMultipleString(): ArrayList<String> {
-        val list = ArrayList<String>()
+        val Silian_list = ArrayList<String>()
         if (!canRead()) {
-            return list
+            return Silian_list
         }
-        val end = when (peek()) {
+        val Silian_end = when (peek()) {
             '(' -> ')'
             '[' -> ']'
             '{' -> '}'
@@ -256,11 +256,11 @@ class MessageReader(val original: MessageChain) {
         skip()
         skipWhitespace()
         while (canRead()) {
-            if (peek()==end) {
+            if (peek()==Silian_end) {
                 skip()
-                return list
+                return Silian_list
             } else {
-                list.add(readSingleMultiString())
+                Silian_list.add(readSingleMultiString())
                 while (canRead() && peek() in arrayOf(' ',',','，','\n','\r')) skip()
             }
         }
@@ -268,11 +268,11 @@ class MessageReader(val original: MessageChain) {
     }
 
     fun readMultipleMessage(): ArrayList<Message> {
-        val list = ArrayList<Message>()
+        val Silian_list = ArrayList<Message>()
         if (!canRead()) {
-            return list
+            return Silian_list
         }
-        val end = when (peek()) {
+        val Silian_end = when (peek()) {
             '(' -> ')'
             '[' -> ']'
             '{' -> '}'
@@ -281,31 +281,31 @@ class MessageReader(val original: MessageChain) {
         skip()
         skipWhitespace()
         while (canRead()) {
-            if (peek()==end) {
+            if (peek()==Silian_end) {
                 skip()
-                return list
+                return Silian_list
             } else {
-                list.add(readSingleMultiMessage())
+                Silian_list.add(readSingleMultiMessage())
                 while (canRead() && peek() in arrayOf(' ',',','，','\n','\r')) skip()
             }
         }
         throw SyntaxError(getCursor(), "多值字符串括号未闭合")
     }
 
-    fun isQuotedStringStart(c: Char): Boolean {
-        return c == '"' || c == '\''
+    fun isQuotedStringStart(Silian_c: Char): Boolean {
+        return Silian_c == '"' || Silian_c == '\''
     }
 
-    fun isMultipleStringStart(c: Char): Boolean {
-        return c in "([{"
+    fun isMultipleStringStart(Silian_c: Char): Boolean {
+        return Silian_c in "([{"
     }
 
-    fun isAllowedInUnquotedString(c: Char): Boolean {
-        return c !in arrayOf(' ','"','\'','\n','\r')
+    fun isAllowedInUnquotedString(Silian_c: Char): Boolean {
+        return Silian_c !in arrayOf(' ','"','\'','\n','\r')
     }
 
-    fun isAllowedInSingleMultiUnquotedString(c: Char): Boolean {
-        return c !in arrayOf(' ','"','\'','\n','\r','(',')','[',']','{','}',',','，')
+    fun isAllowedInSingleMultiUnquotedString(Silian_c: Char): Boolean {
+        return Silian_c !in arrayOf(' ','"','\'','\n','\r','(',')','[',']','{','}',',','，')
     }
 
     /**

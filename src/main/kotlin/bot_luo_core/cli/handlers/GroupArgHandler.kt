@@ -16,21 +16,21 @@ class GroupArgHandler: ArgHandler<Group> {
 
     override val name = "群组参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): Group {
-        reader.skipWhitespace()
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): Group {
+        Silian_reader.skipWhitespace()
 
-        if (reader.canRead() && reader.peek() == '#') {
-            val tag = reader.readString()
-            val res = GroupTags.readGroupTag(tag, context) ?: throw ContextNeeded(pos, argName)
-            when (res.size) {
-                0 -> throw EmptyTag(pos, tag)
-                1 -> return  res[0]
-                else -> throw TagMultiValued(pos, tag)
+        if (Silian_reader.canRead() && Silian_reader.peek() == '#') {
+            val Silian_tag = Silian_reader.readString()
+            val Silian_res = GroupTags.readGroupTag(Silian_tag, Silian_context) ?: throw ContextNeeded(Silian_pos, Silian_argName)
+            when (Silian_res.size) {
+                0 -> throw EmptyTag(Silian_pos, Silian_tag)
+                1 -> return  Silian_res[0]
+                else -> throw TagMultiValued(Silian_pos, Silian_tag)
             }
         }
 
-        val input = reader.readString()
-        val id = input.toLongOrNull()?: throw HandlerFatal(input, argName, pos, type)
-        return Groups.readGroup(id)
+        val Silian_input = Silian_reader.readString()
+        val Silian_id = Silian_input.toLongOrNull()?: throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
+        return Groups.readGroup(Silian_id)
     }
 }

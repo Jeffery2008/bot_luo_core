@@ -15,51 +15,51 @@ class TimeArgHandler: ArgHandler<Long> {
 
     override val name = "时间参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): Long {
-        if (reader.canRead() && reader.peek()=='~') {
-            context?: throw ContextNeeded(pos, "~")
-            reader.skip()
-            if (!reader.canRead()) return context.time
-            val calendar = Calendar.getInstance(TimeZone.getTimeZone("GMT+08:00"))
-            val back = reader.peek() == '-'
-            if (reader.peek() in "-+") reader.skip()
-            var i = 0
-            while (reader.canRead() && !Character.isWhitespace(reader.peek())) {
-                when (val c = reader.read()) {
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): Long {
+        if (Silian_reader.canRead() && Silian_reader.peek()=='~') {
+            Silian_context?: throw ContextNeeded(Silian_pos, "~")
+            Silian_reader.skip()
+            if (!Silian_reader.canRead()) return Silian_context.time
+            val Silian_calendar = Calendar.getInstance(TimeZone.getTimeZone("GMT+08:00"))
+            val Silian_back = Silian_reader.peek() == '-'
+            if (Silian_reader.peek() in "-+") Silian_reader.skip()
+            var Silian_i = 0
+            while (Silian_reader.canRead() && !Character.isWhitespace(Silian_reader.peek())) {
+                when (val Silian_c = Silian_reader.read()) {
                     in '0'..'9' -> {
-                        i *= 10
-                        i += c - '0'
+                        Silian_i *= 10
+                        Silian_i += Silian_c - '0'
                     }
                     'd' -> {
-                        if (back) i *= -1
-                        calendar.add(Calendar.DAY_OF_MONTH,i)
-                        i = 0
+                        if (Silian_back) Silian_i *= -1
+                        Silian_calendar.add(Calendar.DAY_OF_MONTH,Silian_i)
+                        Silian_i = 0
                     }
                     'h' -> {
-                        if (back) i *= -1
-                        calendar.add(Calendar.HOUR_OF_DAY,i)
-                        i = 0
+                        if (Silian_back) Silian_i *= -1
+                        Silian_calendar.add(Calendar.HOUR_OF_DAY,Silian_i)
+                        Silian_i = 0
                     }
                     'm' -> {
-                        if (back) i *= -1
-                        calendar.add(Calendar.MINUTE,i)
-                        i = 0
+                        if (Silian_back) Silian_i *= -1
+                        Silian_calendar.add(Calendar.MINUTE,Silian_i)
+                        Silian_i = 0
                     }
                     's' -> {
-                        if (back) i *= -1
-                        calendar.add(Calendar.SECOND,i)
-                        i = 0
+                        if (Silian_back) Silian_i *= -1
+                        Silian_calendar.add(Calendar.SECOND,Silian_i)
+                        Silian_i = 0
                     }
-                    else -> throw SyntaxError(pos,"无效的时间单位 $c")
+                    else -> throw SyntaxError(Silian_pos,"无效的时间单位 $Silian_c")
                 }
             }
-            return calendar.timeInMillis + if (back) -i else i
+            return Silian_calendar.timeInMillis + if (Silian_back) -Silian_i else Silian_i
         } else {
-            val str = reader.readString()
+            val Silian_str = Silian_reader.readString()
             try {
-                return Time.parse(str)
-            } catch (e: ParseException) {
-                throw HandlerFatal(str, argName, pos, type)
+                return Time.parse(Silian_str)
+            } catch (Silian_e: ParseException) {
+                throw HandlerFatal(Silian_str, Silian_argName, Silian_pos, Silian_type)
             }
 
         }

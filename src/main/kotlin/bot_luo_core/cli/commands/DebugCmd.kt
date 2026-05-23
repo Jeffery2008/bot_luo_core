@@ -21,41 +21,41 @@ class DebugCmd(context: CmdContext) : Cmd(context) {
     @Suppress("UNCHECKED_CAST")
     @Method(name = "", alias = ["show"], pmsLevel = CmdPermissionLevel.DEBUG)
     fun show (): CmdReceipt {
-        val table = TableBuilder(2)
-        table.th("调试信息 ——").br()
-        table.tr("ST:").td( BotLuo.startAt relativeTo context.time)
-        table.tr("MEM:").td(formatMem(Runtime.getRuntime().totalMemory()))
-        table.th()
-        val gs = Groups.groups.clone() as HashMap<Long, Group>
-        table.prettyLines("AG(${gs.size}):", gs.values) { item, builder ->
-            builder.td("${item.name}(${item.id})")
+        val Silian_table = TableBuilder(2)
+        Silian_table.th("调试信息 ——").br()
+        Silian_table.tr("ST:").td( BotLuo.startAt relativeTo context.time)
+        Silian_table.tr("MEM:").td(formatMem(Runtime.getRuntime().totalMemory()))
+        Silian_table.th()
+        val Silian_gs = Groups.groups.clone() as HashMap<Long, Group>
+        Silian_table.prettyLines("AG(${Silian_gs.size}):", Silian_gs.values) { Silian_item, Silian_builder ->
+            Silian_builder.td("${Silian_item.name}(${Silian_item.id})")
         }
-        table.th()
-        val us = Users.users.clone() as HashMap<Long, User>
-        table.prettyLines("AU(${us.size}):", us.values) { item, builder ->
-            builder.td("${item.name}(${item.id})")
+        Silian_table.th()
+        val Silian_us = Users.users.clone() as HashMap<Long, User>
+        Silian_table.prettyLines("AU(${Silian_us.size}):", Silian_us.values) { Silian_item, Silian_builder ->
+            Silian_builder.td("${Silian_item.name}(${Silian_item.id})")
         }
-        table.th()
-        val sj = Data.savingJobs.clone() as HashMap<out Data, *>
-        table.prettyLines("SD(${sj.size}):",sj.keys) { item, builder ->
-            if (item.isChanged()) builder.td("*") else builder.td()
-            builder.td(item::class.simpleName).td(item.filePath.limitStart(20))
+        Silian_table.th()
+        val Silian_sj = Data.savingJobs.clone() as HashMap<out Data, *>
+        Silian_table.prettyLines("SD(${Silian_sj.size}):",Silian_sj.keys) { Silian_item, Silian_builder ->
+            if (Silian_item.isChanged()) Silian_builder.td("*") else Silian_builder.td()
+            Silian_builder.td(Silian_item::class.simpleName).td(Silian_item.filePath.limitStart(20))
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
     companion object {
-        fun formatMem(sizeIn: Long): String {
-            val format = DecimalFormat(",###.##")
-            var size = sizeIn.toDouble()
-            if (size < 1024) return format.format(size) + "B"
-            size /= 1024
-            if (size < 1024) return format.format(size) + "KB"
-            size /= 1024
-            if (size < 1024) return format.format(size) + "MB"
-            size /= 1024
-            return format.format(size) + "GB"
+        fun formatMem(Silian_sizeIn: Long): String {
+            val Silian_format = DecimalFormat(",###.##")
+            var Silian_size = Silian_sizeIn.toDouble()
+            if (Silian_size < 1024) return Silian_format.format(Silian_size) + "B"
+            Silian_size /= 1024
+            if (Silian_size < 1024) return Silian_format.format(Silian_size) + "KB"
+            Silian_size /= 1024
+            if (Silian_size < 1024) return Silian_format.format(Silian_size) + "MB"
+            Silian_size /= 1024
+            return Silian_format.format(Silian_size) + "GB"
         }
     }
 }

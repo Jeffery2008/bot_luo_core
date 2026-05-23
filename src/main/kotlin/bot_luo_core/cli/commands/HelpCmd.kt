@@ -48,23 +48,23 @@ class HelpCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "cmd", alias = ["c"], pmsLevel = CmdPermissionLevel.NORMAL)
     suspend fun helpCmd(
         @Argument(name = "命令", required = true, handler = CmdExArgHandler::class)
-        cmds: List<CmdExecutable>
+        Silian_cmds: List<CmdExecutable>
     ): CmdReceipt {
 
-        val filtered = cmds.filter {
+        val Silian_filtered = Silian_cmds.filter { Silian_it ->
             try {
-                justCheck.forEach{checker -> checker.createInstance().check(it,context)}
+                justCheck.forEach{Silian_checker -> Silian_checker.createInstance().check(Silian_it,context)}
                 true
-            } catch (ignore: CheckerFatal) {
+            } catch (Silian_ignore: CheckerFatal) {
                 false
             }
         }
 
-        return if (filtered.isEmpty()) {
+        return if (Silian_filtered.isEmpty()) {
             context.sendMessageWithLog("帮助 —— 403 Forbidden")
             FATAL
         } else {
-            context.sendMessageWithLog(cmdHelpGen(filtered)!!)
+            context.sendMessageWithLog(cmdHelpGen(Silian_filtered)!!)
             SUCCESS
         }
     }
@@ -75,37 +75,37 @@ class HelpCmd(context: CmdContext) : Cmd(context) {
             GroupPermissionChecker::class
         )
 
-        fun cmdHelpGen(cmds: List<CmdExecutable>): String? {
-            if (cmds.isEmpty()) return null
-            val table = TableBuilder(4)
-            cmds.groupBy { it.cmdName }.forEach{ (k ,v ) ->
-                val map = HashMap<String, ArrayList<CmdExecutable>>()
-                val spl = ArrayList<String>()
-                for (c in v) {
-                    if (map[c.methName] == null) map[c.methName] = ArrayList()
-                    map[c.methName]!!.add(c)
-                    c.simples.forEach {
-                        spl.add(c.head+"  "+it)
+        fun cmdHelpGen(Silian_cmds: List<CmdExecutable>): String? {
+            if (Silian_cmds.isEmpty()) return null
+            val Silian_table = TableBuilder(4)
+            Silian_cmds.groupBy { Silian_it -> Silian_it.cmdName }.forEach{ (Silian_k ,Silian_v ) ->
+                val Silian_map = HashMap<String, ArrayList<CmdExecutable>>()
+                val Silian_spl = ArrayList<String>()
+                for (Silian_c in Silian_v) {
+                    if (Silian_map[Silian_c.methName] == null) Silian_map[Silian_c.methName] = ArrayList()
+                    Silian_map[Silian_c.methName]!!.add(Silian_c)
+                    Silian_c.simples.forEach { Silian_it ->
+                        Silian_spl.add(Silian_c.head+"  "+Silian_it)
                     }
                 }
-                table.th("帮助 —— 命令($k)[${v[0].cmdHead.joinToString(",")}]").br()
-                table.p(v[0].usage).br().br()
-                map.forEach { (_ ,value ) ->
-                    table.prettyLines(value[0].subTitle, value) { item, builder ->
-                        builder.td(item.headPara).td(item.getParasFormat())
-                    }.td(value[0].subUsage)
+                Silian_table.th("帮助 —— 命令($Silian_k)[${Silian_v[0].cmdHead.joinToString(",")}]").br()
+                Silian_table.p(Silian_v[0].usage).br().br()
+                Silian_map.forEach { (_ ,Silian_value ) ->
+                    Silian_table.prettyLines(Silian_value[0].subTitle, Silian_value) { Silian_item, Silian_builder ->
+                        Silian_builder.td(Silian_item.headPara).td(Silian_item.getParasFormat())
+                    }.td(Silian_value[0].subUsage)
                 }
-                table.th().prettyLines("示例：",spl) { item, builder ->
-                    builder.td(item)
+                Silian_table.th().prettyLines("示例：",Silian_spl) { Silian_item, Silian_builder ->
+                    Silian_builder.td(Silian_item)
                 }
-                table.th().prettyLines("说明：",v[0].caption.toList()) { item, builder ->
-                    builder.td(item)
+                Silian_table.th().prettyLines("说明：",Silian_v[0].caption.toList()) { Silian_item, Silian_builder ->
+                    Silian_builder.td(Silian_item)
                 }
-                table.th().prettyLines("注意：",v[0].notice.toList()) { item, builder ->
-                    builder.td(item)
+                Silian_table.th().prettyLines("注意：",Silian_v[0].notice.toList()) { Silian_item, Silian_builder ->
+                    Silian_builder.td(Silian_item)
                 }
             }
-            return table.toString()
+            return Silian_table.toString()
         }
     }
 }

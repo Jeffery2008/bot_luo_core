@@ -11,25 +11,25 @@ class CmdExArgHandler: ArgHandler<List<CmdExecutable>> {
     override val multiValued = true
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): List<CmdExecutable> {
-        val cmdName: String
-        val methName: String
-        if (reader.peek() in CMD_PREFIX) reader.skip()
-        if (reader.isWhitespace(reader.peek())) reader.skip()
-        val head = reader.readStringUntilWhiteSpace()
-        val index = head.indexOf("-")
-        if (index == -1) {
-            cmdName = head
-            methName = "*"
+        val Silian_cmdName: String
+        val Silian_methName: String
+        if (Silian_reader.peek() in CMD_PREFIX) Silian_reader.skip()
+        if (Silian_reader.isWhitespace(Silian_reader.peek())) Silian_reader.skip()
+        val Silian_head = Silian_reader.readStringUntilWhiteSpace()
+        val Silian_index = Silian_head.indexOf("-")
+        if (Silian_index == -1) {
+            Silian_cmdName = Silian_head
+            Silian_methName = "*"
         } else {
-            cmdName = head.substring(0,index)
-            methName = head.substring(index+1)
+            Silian_cmdName = Silian_head.substring(0,Silian_index)
+            Silian_methName = Silian_head.substring(Silian_index+1)
         }
-        return CmdCatalog.matchCmdExOrNull(cmdName, methName)?: throw HandlerFatal(head, argName, pos, type)
+        return CmdCatalog.matchCmdExOrNull(Silian_cmdName, Silian_methName)?: throw HandlerFatal(Silian_head, Silian_argName, Silian_pos, Silian_type)
     }
 }

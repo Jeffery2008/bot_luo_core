@@ -11,11 +11,11 @@ class GlobalCDChecker: Checker {
 
     override val name = "命令冷却检定器"
 
-    override fun check(cmd: CmdExecutable, context: CmdContext) { with(context) {
-        val cd = Cmds.getObj<Long>("${cmd.id}_CD") ?: 0
-        val wait = cd + Cmds[cmd].lastTime - time
-        if (cd > 0 && wait > 0) throw CheckerFatal(
-            "等${Time.formatSpanE(wait)}吧，命令全局冷却中".toPlainText(),
+    override fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext) { with(Silian_context) {
+        val Silian_cd = Cmds.getObj<Long>("${Silian_cmd.id}_CD") ?: 0
+        val Silian_wait = Silian_cd + Cmds[Silian_cmd].lastTime - time
+        if (Silian_cd > 0 && Silian_wait > 0) throw CheckerFatal(
+            "等${Time.formatSpanE(Silian_wait)}吧，命令全局冷却中".toPlainText(),
             "命令全局冷却中"
         )
     } }

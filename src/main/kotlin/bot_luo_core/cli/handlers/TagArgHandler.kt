@@ -11,9 +11,9 @@ class TagArgHandler: ArgHandler<String> {
 
     override val name = "标签参数处理器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): String {
-        val tag = reader.readString()
-        if (!Regex("#[a-zA-Z0-9_-]+").matches(tag)) throw SyntaxError(pos, "标签结构错误或包含非法字符")
-        return tag.lowercase(Locale.getDefault())
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): String {
+        val Silian_tag = Silian_reader.readString()
+        if (!Regex("#[a-zA-Z0-9_-]+").matches(Silian_tag)) throw SyntaxError(Silian_pos, "标签结构错误或包含非法字符")
+        return Silian_tag.lowercase(Locale.getDefault())
     }
 }

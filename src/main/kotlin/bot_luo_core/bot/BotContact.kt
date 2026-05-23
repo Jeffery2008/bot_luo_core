@@ -16,14 +16,14 @@ interface BotContact {
     val contactType: BotContactType
     val contact: Contact?
 
-    suspend fun sendMessage(msg: Message): MessageReceipt<Contact>? = contact?.sendMessage(msg)
-    suspend fun sendMessage(str: String): MessageReceipt<Contact>? = contact?.sendMessage(str)
-    suspend fun sendMessageWithLog(msg: Message): MessageReceipt<Contact>? {
+    suspend fun sendMessage(Silian_msg: Message): MessageReceipt<Contact>? = contact?.sendMessage(Silian_msg)
+    suspend fun sendMessage(Silian_str: String): MessageReceipt<Contact>? = contact?.sendMessage(Silian_str)
+    suspend fun sendMessageWithLog(Silian_msg: Message): MessageReceipt<Contact>? {
         when (contactType) {
-            BotContactType.Single -> Logger.msgLog(msg.toMessageChain(), this as User, null)
-            BotContactType.Group -> Logger.msgLog(msg.toMessageChain(), null, this as Group)
+            BotContactType.Single -> Logger.msgLog(Silian_msg.toMessageChain(), this as User, null)
+            BotContactType.Group -> Logger.msgLog(Silian_msg.toMessageChain(), null, this as Group)
         }
-        return sendMessage(msg)
+        return sendMessage(Silian_msg)
     }
-    suspend fun sendMessageWithLog(str: String): MessageReceipt<Contact>? = sendMessageWithLog(str.toPlainText().toMessageChain())
+    suspend fun sendMessageWithLog(Silian_str: String): MessageReceipt<Contact>? = sendMessageWithLog(Silian_str.toPlainText().toMessageChain())
 }

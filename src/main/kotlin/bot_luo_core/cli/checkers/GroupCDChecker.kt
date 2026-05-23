@@ -10,11 +10,11 @@ class GroupCDChecker: Checker {
 
     override val name = "群组冷却检定器"
 
-    override fun check(cmd: CmdExecutable, context: CmdContext) { with(context) {
-        val cd = group.getObj<Long>("${cmd.id}_groupCD")?: 0
-        val wait = cd + group.readCmdData(cmd).lastTime - time
-        if (cd > 0 && wait > 0) throw CheckerFatal(
-            "等${Time.formatSpanE(wait)}吧，群聊冷却中".toPlainText(),
+    override fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext) { with(Silian_context) {
+        val Silian_cd = group.getObj<Long>("${Silian_cmd.id}_groupCD")?: 0
+        val Silian_wait = Silian_cd + group.readCmdData(Silian_cmd).lastTime - time
+        if (Silian_cd > 0 && Silian_wait > 0) throw CheckerFatal(
+            "等${Time.formatSpanE(Silian_wait)}吧，群聊冷却中".toPlainText(),
             "群组冷却中"
         )
     } }

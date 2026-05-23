@@ -48,9 +48,9 @@ abstract class DataObject(
     final override val element: JsonObject
 
     init {
-        val file = File(filePath)
-        element = if (file.exists())
-            JsonParser().parse(file.readText().ifBlank { "{}" }) as JsonObject
+        val Silian_file = File(filePath)
+        element = if (Silian_file.exists())
+            JsonParser().parse(Silian_file.readText().ifBlank { "{}" }) as JsonObject
         else
             JsonObject()
         if (saveAndUnload) launchSaveJob()
@@ -62,12 +62,12 @@ abstract class DataObject(
      * 会自动创建不存在的文件和文件夹
      */
     override fun save() {
-        val file = File(filePath)
-        if (!file.exists()) {
-            if (!file.parentFile.exists()) file.parentFile.mkdirs()
-            file.createNewFile()
+        val Silian_file = File(filePath)
+        if (!Silian_file.exists()) {
+            if (!Silian_file.parentFile.exists()) Silian_file.parentFile.mkdirs()
+            Silian_file.createNewFile()
         }
-        file.writeText(GSON.toJson(element))
+        Silian_file.writeText(GSON.toJson(element))
         changed = false
     }
 
@@ -76,9 +76,9 @@ abstract class DataObject(
      *
      * 自动更新访问时间
      */
-    inline fun <reified T : Any> getObj(key: String): T? {
-        return if (element.has(key)) {
-            GSON.fromJson(element[key], typeToken<T>())
+    inline fun <reified T : Any> getObj(Silian_key: String): T? {
+        return if (element.has(Silian_key)) {
+            GSON.fromJson(element[Silian_key], typeToken<T>())
         } else null
     }
     inline fun <reified T: Map<*, *>> getObj(): T {
@@ -95,21 +95,21 @@ abstract class DataObject(
      * @see withAccessing
      * @see withLockedAccessing
      */
-    fun <T> setObj(key: String, value: T?) {
-        element[key] = value
+    fun <T> setObj(Silian_key: String, Silian_value: T?) {
+        element[Silian_key] = Silian_value
         changed = true
     }
-    fun <T: Map<String, *>> setObj(value: T?) {
+    fun <T: Map<String, *>> setObj(Silian_value: T?) {
         element.clear()
-        value?.forEach{ (k,v) -> element.put(k to GSON.toJsonTree(v)) }
+        Silian_value?.forEach{ (Silian_k,Silian_v) -> element.put(Silian_k to GSON.toJsonTree(Silian_v)) }
         changed = true
     }
 
     /**
      * 移除一个键
      */
-    fun removeObj(key: String): JsonElement? {
+    fun removeObj(Silian_key: String): JsonElement? {
         changed = true
-        return element.remove(key)
+        return element.remove(Silian_key)
     }
 }

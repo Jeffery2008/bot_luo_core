@@ -30,28 +30,28 @@ class PermissionCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "",alias = ["get-group","gg","g"],pmsLevel = CmdPermissionLevel.OP,title = "查看群组")
     fun getG(
         @Argument(name = "群组", required = false, handler = GroupArgHandler::class)
-        groupIn: Group?
+        Silian_groupIn: Group?
     ): CmdReceipt {
-        val group = groupIn?: context.group
-        val table = TableBuilder(4)
-        table.th("权限 —— 群组 ${group.name}(${group.id})").br()
-        table.tr("权限组：").td(group.pmsGroup.name)
-        table.tr("描述：").td(group.pmsGroup.description)
-        context.print(table.toString())
+        val Silian_group = Silian_groupIn?: context.group
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("权限 —— 群组 ${Silian_group.name}(${Silian_group.id})").br()
+        Silian_table.tr("权限组：").td(Silian_group.pmsGroup.name)
+        Silian_table.tr("描述：").td(Silian_group.pmsGroup.description)
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
     @Method(name = "get-user",alias = ["gu","u"],pmsLevel = CmdPermissionLevel.OP,title = "查看用户")
     fun getU(
         @Argument(name = "用户", required = false, handler = UserArgHandler::class)
-        userIn: User?
+        Silian_userIn: User?
     ): CmdReceipt {
-        val user = userIn?: context.user
-        val table = TableBuilder(4)
-        table.th("权限 —— 用户 ${user.name}(${user.id})").br()
-        table.tr("权限组：").td(user.pmsGroup.name)
-        table.tr("描述：").td(user.pmsGroup.description)
-        context.print(table.toString())
+        val Silian_user = Silian_userIn?: context.user
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("权限 —— 用户 ${Silian_user.name}(${Silian_user.id})").br()
+        Silian_table.tr("权限组：").td(Silian_user.pmsGroup.name)
+        Silian_table.tr("描述：").td(Silian_user.pmsGroup.description)
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
@@ -60,50 +60,50 @@ class PermissionCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "set-group",alias = ["sg"],pmsLevel = CmdPermissionLevel.OP,title = "设置群组", order = 0)
     suspend fun setG(
         @Argument(name = "权限组", handler = PmsGroupArgHandler::class)
-        pms: PmsGroup,
+        Silian_pms: PmsGroup,
         @Argument(name = "群组", required = false, multiValued = true, handler = MultiGroupArgHandler::class)
-        groupsIn: ArrayList<Group>?
+        Silian_groupsIn: ArrayList<Group>?
     ): CmdReceipt {
-        val groups = groupsIn?: arrayListOf(context.group)
-        val table = TableBuilder(4)
-        table.th("更改权限组 —— 群组").br()
-        for (group in groups) { withLockedAccessing(group) {
-            table.tr("${group.name}(${group.id})").td(group.pmsGroup.name).td("->").td(pms.name)
-            group.pmsGroup = pms
+        val Silian_groups = Silian_groupsIn?: arrayListOf(context.group)
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("更改权限组 —— 群组").br()
+        for (Silian_group in Silian_groups) { withLockedAccessing(Silian_group) {
+            Silian_table.tr("${Silian_group.name}(${Silian_group.id})").td(Silian_group.pmsGroup.name).td("->").td(Silian_pms.name)
+            Silian_group.pmsGroup = Silian_pms
         } }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
     @Method(name = "set-group",alias = ["sg"],pmsLevel = CmdPermissionLevel.OP,title = "设置群组", order = 1)
     suspend fun setG(
         @Argument(name = "群组", required = false, multiValued = true, handler = MultiGroupArgHandler::class)
-        groupsIn: ArrayList<Group>?,
+        Silian_groupsIn: ArrayList<Group>?,
         @Argument(name = "权限组", handler = PmsGroupArgHandler::class)
-        pms: PmsGroup
-    ): CmdReceipt = setG(pms, groupsIn)
+        Silian_pms: PmsGroup
+    ): CmdReceipt = setG(Silian_pms, Silian_groupsIn)
 
     @Method(name = "set-user",alias = ["su"],pmsLevel = CmdPermissionLevel.OP,title = "设置用户",order = 0)
     suspend fun setU(
         @Argument(name = "权限组", handler = PmsGroupArgHandler::class)
-        pms: PmsGroup,
+        Silian_pms: PmsGroup,
         @Argument(name = "用户", required = false, multiValued = true, handler = MultiUserArgHandler::class)
-        usersIn: ArrayList<User>?
+        Silian_usersIn: ArrayList<User>?
     ): CmdReceipt {
-        val users = usersIn?: arrayListOf(context.user)
-        val table = TableBuilder(4)
-        table.th("更改权限组 —— 用户").br()
-        for (user in users) { withLockedAccessing(user) {
-            table.tr("${user.name}(${user.id})").td(user.pmsGroup.name).td("->").td(pms.name)
-            user.pmsGroup = pms
+        val Silian_users = Silian_usersIn?: arrayListOf(context.user)
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("更改权限组 —— 用户").br()
+        for (Silian_user in Silian_users) { withLockedAccessing(Silian_user) {
+            Silian_table.tr("${Silian_user.name}(${Silian_user.id})").td(Silian_user.pmsGroup.name).td("->").td(Silian_pms.name)
+            Silian_user.pmsGroup = Silian_pms
         } }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
     @Method(name = "set-user",alias = ["su"],pmsLevel = CmdPermissionLevel.OP,title = "设置用户",order = 1)
     suspend fun setU(
         @Argument(name = "用户", required = false, multiValued = true, handler = MultiUserArgHandler::class)
-        usersIn: ArrayList<User>?,
+        Silian_usersIn: ArrayList<User>?,
         @Argument(name = "权限组", handler = PmsGroupArgHandler::class)
-        pms: PmsGroup
-    ): CmdReceipt = setU(pms, usersIn)
+        Silian_pms: PmsGroup
+    ): CmdReceipt = setU(Silian_pms, Silian_usersIn)
 }

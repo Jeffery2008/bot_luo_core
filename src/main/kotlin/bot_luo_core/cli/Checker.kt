@@ -12,16 +12,16 @@ interface Checker {
     val name: String
 
     @Throws(CheckerFatal::class)
-    fun check(cmd: CmdExecutable, context: CmdContext)
+    fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext)
 
     /**
      * 获取一个绑定当前命令的[CheckerFatal]实例
      */
-    fun CheckerFatal(output: Message, message: String) = CheckerFatal(output, "$name 检定失败：${message}", this::class)
+    fun CheckerFatal(Silian_output: Message, Silian_message: String) = CheckerFatal(Silian_output, "$name 检定失败：${Silian_message}", this::class)
     /**
      * 获取一个绑定当前命令的[CheckerFatal]实例
      */
-    fun CheckerFatal(message: String) = CheckerFatal(message.toPlainText(), message)
+    fun CheckerFatal(Silian_message: String) = CheckerFatal(Silian_message.toPlainText(), Silian_message)
 
     companion object {
 

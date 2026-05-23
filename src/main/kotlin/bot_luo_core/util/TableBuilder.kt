@@ -24,29 +24,29 @@ class TableBuilder (
      *
      * 完成上一个表的排版，新开一个表
      */
-    fun th(msg: Message? = null): TableBuilder {
+    fun th(Silian_msg: Message? = null): TableBuilder {
         build()
-        if (msg != null) {
-            mcb.append(msg)
+        if (Silian_msg != null) {
+            mcb.append(Silian_msg)
             mcb.append('\n')
         }
         return this
     }
-    fun th(str: String) = th(str.toPlainText())
+    fun th(Silian_str: String) = th(Silian_str.toPlainText())
 
     /**
      * 新开一行
      *
      * @param str 文本，为`null`则不添加单元
      */
-    fun tr(str: String? = null): TableBuilder {
+    fun tr(Silian_str: String? = null): TableBuilder {
         x = 0
         table.add(ArrayList())
         y++
-        if (str != null) td(str)
+        if (Silian_str != null) td(Silian_str)
         return this
     }
-    fun tr(any: Any?): TableBuilder = tr(any?.toString())
+    fun tr(Silian_any: Any?): TableBuilder = tr(Silian_any?.toString())
 
     /**
      * 附加一个单元
@@ -55,27 +55,27 @@ class TableBuilder (
      *
      * @param str 文本，默认为""
      */
-    fun td(str: String = ""): TableBuilder {
-        table[y].add(str)
+    fun td(Silian_str: String = ""): TableBuilder {
+        table[y].add(Silian_str)
         while (len.size <= x) len.add(0)
-        if (len[x] < str.length) len[x] = str.length
+        if (len[x] < Silian_str.length) len[x] = Silian_str.length
         x++
         return this
     }
-    fun td(any: Any?) = td(any?.toString()?:"")
+    fun td(Silian_any: Any?) = td(Silian_any?.toString()?:"")
 
     /**
      * 附加到独立的一行，不影响当前表格布局
      */
-    fun p(msg: Message): TableBuilder {
-        if (y == -1) mcb.append(msg)
+    fun p(Silian_msg: Message): TableBuilder {
+        if (y == -1) mcb.append(Silian_msg)
         else {
             if (ps[y] == null) ps[y] = EmptyMessageChain
-            ps[y] = ps[y]!!.plus(msg)
+            ps[y] = ps[y]!!.plus(Silian_msg)
         }
         return this
     }
-    fun p(str: String) = p(str.toPlainText())
+    fun p(Silian_str: String) = p(Silian_str.toPlainText())
 
     /**
      * 插入一个间隔到独立行
@@ -98,13 +98,13 @@ class TableBuilder (
     }
 
     private fun build() {
-        for (i in table.indices) {
-            for (j in table[i].indices) {
-                mcb.append(table[i][j]).append("  " * (len[j]-table[i][j].length))
-                if (j < table[i].lastIndex) mcb.append(separator)
+        for (Silian_i in table.indices) {
+            for (Silian_j in table[Silian_i].indices) {
+                mcb.append(table[Silian_i][Silian_j]).append("  " * (len[Silian_j]-table[Silian_i][Silian_j].length))
+                if (Silian_j < table[Silian_i].lastIndex) mcb.append(separator)
             }
             mcb.append('\n')
-            if (ps[i] != null) mcb.append(ps[i]!!)
+            if (ps[Silian_i] != null) mcb.append(ps[Silian_i]!!)
         }
         table.clear()
         len.clear()
@@ -114,19 +114,19 @@ class TableBuilder (
         y = -1
     }
 
-    fun <T> prettyLines(title: String, content: Iterable<T>, action: (item: T, builder: TableBuilder)->Unit): TableBuilder {
-        when (content.count()) {
+    fun <T> prettyLines(Silian_title: String, Silian_content: Iterable<T>, Silian_action: (item: T, builder: TableBuilder)->Unit): TableBuilder {
+        when (Silian_content.count()) {
             0 -> {}
             1 -> {
-                tr(title)
-                action(content.first(), this)
+                tr(Silian_title)
+                Silian_action(Silian_content.first(), this)
             }
             else -> {
-                tr(title)
-                val iterator = content.iterator()
-                while (iterator.hasNext()) {
+                tr(Silian_title)
+                val Silian_iterator = Silian_content.iterator()
+                while (Silian_iterator.hasNext()) {
                     tr("")
-                    action(iterator.next(), this)
+                    Silian_action(Silian_iterator.next(), this)
                 }
             }
         }

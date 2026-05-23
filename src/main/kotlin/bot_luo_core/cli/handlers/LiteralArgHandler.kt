@@ -11,9 +11,9 @@ class LiteralArgHandler: ArgHandler<Unit> {
 
     override val name = "字面量参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?) {
-        argName?: throw CliInternalError(NullPointerException ("缺少字面量名称"))
-        val input = reader.readUnquotedString()
-        if (input != argName) throw HandlerFatal(input, argName, pos, type)
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?) {
+        Silian_argName?: throw CliInternalError(NullPointerException ("缺少字面量名称"))
+        val Silian_input = Silian_reader.readUnquotedString()
+        if (Silian_input != Silian_argName) throw HandlerFatal(Silian_input, Silian_argName, Silian_pos, Silian_type)
     }
 }

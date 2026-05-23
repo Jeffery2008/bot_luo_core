@@ -36,17 +36,17 @@ object ResourceManager {
      */
     suspend fun MessageChain.downloadResource() {
         lock.withLock {
-            this.forEach {
-                when (it) {
+            this.forEach { Silian_it ->
+                when (Silian_it) {
                     is Image -> {
-                        imgRefMap[it.imageId] = imgRefMap[it.imageId]?.inc() ?: 1
-                        val file = File(imageDir + it.imageId)
-                        if (!file.exists()) downloadHttpFile(it.queryUrl(), file)
+                        imgRefMap[Silian_it.imageId] = imgRefMap[Silian_it.imageId]?.inc() ?: 1
+                        val Silian_file = File(imageDir + Silian_it.imageId)
+                        if (!Silian_file.exists()) downloadHttpFile(Silian_it.queryUrl(), Silian_file)
                     }
                     is OnlineAudio -> {
-                        audRefMap[it.filename] = audRefMap[it.filename]?.inc() ?: 1
-                        val file = File(audioDir + it.filename)
-                        if (!file.exists()) downloadHttpFile(it.urlForDownload, file)
+                        audRefMap[Silian_it.filename] = audRefMap[Silian_it.filename]?.inc() ?: 1
+                        val Silian_file = File(audioDir + Silian_it.filename)
+                        if (!Silian_file.exists()) downloadHttpFile(Silian_it.urlForDownload, Silian_file)
                     }
                 }
             }
@@ -60,36 +60,36 @@ object ResourceManager {
      *
      * **为避免出现意外，应使用函数返回值代替原消息进行发送**
      */
-    suspend fun MessageChain.uploadResource(contact: Contact): MessageChain {
-        val mcb = MessageChainBuilder()
+    suspend fun MessageChain.uploadResource(Silian_contact: Contact): MessageChain {
+        val Silian_mcb = MessageChainBuilder()
         lock.withLock {
-            this.forEach {
-                when (it) {
+            this.forEach { Silian_it ->
+                when (Silian_it) {
                     is Image -> {
-                        val file = File(imageDir+it.imageId)
-                        if (file.exists()) {
-                            file.toExternalResource().use { resource -> mcb.add(contact.uploadImage(resource)) }
+                        val Silian_file = File(imageDir+Silian_it.imageId)
+                        if (Silian_file.exists()) {
+                            Silian_file.toExternalResource().use { Silian_resource -> Silian_mcb.add(Silian_contact.uploadImage(Silian_resource)) }
                         } else {
-                            mcb.add("[图片失效]")
+                            Silian_mcb.add("[图片失效]")
                         }
                     }
                     is Audio -> {
-                        if (contact is AudioSupported) {
-                            val file = File(audioDir + it.filename)
-                            if (file.exists()) {
-                                file.toExternalResource().use { resource -> mcb.add(contact.uploadAudio(resource)) }
+                        if (Silian_contact is AudioSupported) {
+                            val Silian_file = File(audioDir + Silian_it.filename)
+                            if (Silian_file.exists()) {
+                                Silian_file.toExternalResource().use { Silian_resource -> Silian_mcb.add(Silian_contact.uploadAudio(Silian_resource)) }
                             } else {
-                                mcb.add("[音频失效]")
+                                Silian_mcb.add("[音频失效]")
                             }
                         } else {
-                            mcb.add("[环境不支持音频消息]")
+                            Silian_mcb.add("[环境不支持音频消息]")
                         }
                     }
-                    else -> mcb.add(it)
+                    else -> Silian_mcb.add(Silian_it)
                 }
             }
         }
-        return mcb.build()
+        return Silian_mcb.build()
     }
 
     /**
@@ -99,20 +99,20 @@ object ResourceManager {
      */
     suspend fun MessageChain.deleteResourceIfNeeded() {
         lock.withLock {
-            this.forEach {
-                when (it) {
+            this.forEach { Silian_it ->
+                when (Silian_it) {
                     is Image -> {
-                        imgRefMap[it.imageId] = imgRefMap[it.imageId]?.dec() ?: 0
-                        if (imgRefMap[it.imageId] == 0) {
-                            imgRefMap.remove(it.imageId)
-                            File(imageDir+it.imageId).delete()
+                        imgRefMap[Silian_it.imageId] = imgRefMap[Silian_it.imageId]?.dec() ?: 0
+                        if (imgRefMap[Silian_it.imageId] == 0) {
+                            imgRefMap.remove(Silian_it.imageId)
+                            File(imageDir+Silian_it.imageId).delete()
                         }
                     }
                     is Audio -> {
-                        audRefMap[it.filename] = audRefMap[it.filename]?.dec() ?: 0
-                        if (audRefMap[it.filename] == 0) {
-                            audRefMap.remove(it.filename)
-                            File(audioDir+it.filename).delete()
+                        audRefMap[Silian_it.filename] = audRefMap[Silian_it.filename]?.dec() ?: 0
+                        if (audRefMap[Silian_it.filename] == 0) {
+                            audRefMap.remove(Silian_it.filename)
+                            File(audioDir+Silian_it.filename).delete()
                         }
                     }
                 }
@@ -123,17 +123,17 @@ object ResourceManager {
     }
 
     @Throws(IOException::class)
-    fun downloadHttpFile(url: String, file: File) {
-        val conn = URL(url).openConnection() as HttpURLConnection
+    fun downloadHttpFile(Silian_url: String, Silian_file: File) {
+        val Silian_conn = URL(Silian_url).openConnection() as HttpURLConnection
         try {
-            conn.connect()
-            conn.inputStream.use { input ->
-                BufferedOutputStream (FileOutputStream(file)).use { output ->
-                    input.copyTo(output)
+            Silian_conn.connect()
+            Silian_conn.inputStream.use { Silian_input ->
+                BufferedOutputStream (FileOutputStream(Silian_file)).use { Silian_output ->
+                    Silian_input.copyTo(Silian_output)
                 }
             }
         } finally {
-            conn.disconnect()
+            Silian_conn.disconnect()
         }
     }
 }

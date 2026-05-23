@@ -14,14 +14,14 @@ class GreedyMessageArgHandler: ArgHandler<MessageChain> {
     override val name = "贪婪消息参数解析器"
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): MessageChain {
-        val msg = reader.readRemainingMessage()
-        if (msg.isContentEmpty()) throw HandlerFatal(msg.content, argName, pos, type)
-        else return msg
+        val Silian_msg = Silian_reader.readRemainingMessage()
+        if (Silian_msg.isContentEmpty()) throw HandlerFatal(Silian_msg.content, Silian_argName, Silian_pos, Silian_type)
+        else return Silian_msg
     }
 }

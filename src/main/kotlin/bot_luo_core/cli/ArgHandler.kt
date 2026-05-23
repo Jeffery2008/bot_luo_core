@@ -20,10 +20,10 @@ interface ArgHandler<T> {
      *  SyntaxError可以提供详细的语法错误信息
      */
     fun handle(
-        reader: MessageReader,
-        pos: Int = -1,
-        argName: String? = null,
-        type: KType? = null,
-        context: CmdContext? = null
+        Silian_reader: MessageReader,
+        Silian_pos: Int = -1,
+        Silian_argName: String? = null,
+        Silian_type: KType? = null,
+        Silian_context: CmdContext? = null
     ): T
 }

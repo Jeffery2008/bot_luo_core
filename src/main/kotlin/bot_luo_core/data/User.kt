@@ -51,28 +51,28 @@ class User internal constructor (
         get() = PmsGroups[(getObj("pmsGroup")?: "NONE")]
         set(value) = setObj("pmsGroup", value.name)
 
-    fun getCmdWorking(id: String): Boolean {
-        return readCmdData(id).working ?: true //用户默认开启
+    fun getCmdWorking(Silian_id: String): Boolean {
+        return readCmdData(Silian_id).working ?: true //用户默认开启
     }
-    fun getCmdWorking(cmd: CmdExecutable): Boolean {
-        return readCmdData(cmd).working ?: true //用户默认开启
-    }
-
-    fun setCmdWorking(id: String, value: Boolean) {
-        return writeCmdData(id, readCmdData(id).apply { working = value })
+    fun getCmdWorking(Silian_cmd: CmdExecutable): Boolean {
+        return readCmdData(Silian_cmd).working ?: true //用户默认开启
     }
 
-    fun setCmdWorking(cmd: CmdExecutable, value: Boolean) {
-        return writeCmdData(cmd, readCmdData(cmd).apply { working = value })
+    fun setCmdWorking(Silian_id: String, Silian_value: Boolean) {
+        return writeCmdData(Silian_id, readCmdData(Silian_id).apply { working = Silian_value })
     }
 
-    inline fun withServeBot(action: (contact: User)->Unit): Boolean {
+    fun setCmdWorking(Silian_cmd: CmdExecutable, Silian_value: Boolean) {
+        return writeCmdData(Silian_cmd, readCmdData(Silian_cmd).apply { working = Silian_value })
+    }
+
+    inline fun withServeBot(Silian_action: (contact: User)->Unit): Boolean {
         if (virtual) return false
-        val contact = if (bot == null) BotLuo.getContactableBots(this).map { it.getFriend(id)?:it.getStranger(id) }.randomOrNull()
+        val Silian_contact = if (bot == null) BotLuo.getContactableBots(this).map { Silian_it -> Silian_it.getFriend(id)?:Silian_it.getStranger(id) }.randomOrNull()
         else bot?.getFriend(id)?:bot?.getStranger(id)
-        return if (contact == null) false
+        return if (Silian_contact == null) false
         else {
-            action(contact)
+            Silian_action(Silian_contact)
             true
         }
     }

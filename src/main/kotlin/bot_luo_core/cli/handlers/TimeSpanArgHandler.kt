@@ -10,38 +10,38 @@ class TimeSpanArgHandler: ArgHandler<Long> {
 
     override val name = "时间间隔参数解析器"
 
-    override fun handle(reader: MessageReader, pos: Int, argName: String?, type: KType?, context: CmdContext?): Long {
-        var i = 0L
-        var j = 0L
+    override fun handle(Silian_reader: MessageReader, Silian_pos: Int, Silian_argName: String?, Silian_type: KType?, Silian_context: CmdContext?): Long {
+        var Silian_i = 0L
+        var Silian_j = 0L
         do {
-            when (val c = reader.read()) {
+            when (val Silian_c = Silian_reader.read()) {
                 in '0'..'9' -> {
-                    i *= 10
-                    i += c - '0'
+                    Silian_i *= 10
+                    Silian_i += Silian_c - '0'
                 }
                 'd' -> {
-                    j += i*24*60*60*1000
-                    i = 0
+                    Silian_j += Silian_i*24*60*60*1000
+                    Silian_i = 0
                 }
                 'h' -> {
-                    j += i*60*60*1000
-                    i = 0
+                    Silian_j += Silian_i*60*60*1000
+                    Silian_i = 0
                 }
-                'm' -> if (reader.peek()=='s') {
-                    j += i
-                    i = 0
-                    reader.skip()
+                'm' -> if (Silian_reader.peek()=='s') {
+                    Silian_j += Silian_i
+                    Silian_i = 0
+                    Silian_reader.skip()
                 } else {
-                    j += i*60*1000
-                    i = 0
+                    Silian_j += Silian_i*60*1000
+                    Silian_i = 0
                 }
                 's' -> {
-                    j += i*1000
-                    i = 0
+                    Silian_j += Silian_i*1000
+                    Silian_i = 0
                 }
-                else -> throw SyntaxError(pos,"无效的时间单位 $c")
+                else -> throw SyntaxError(Silian_pos,"无效的时间单位 $Silian_c")
             }
-        } while (reader.canRead() && !Character.isWhitespace(reader.peek()))
-        return j+i
+        } while (Silian_reader.canRead() && !Character.isWhitespace(Silian_reader.peek()))
+        return Silian_j+Silian_i
     }
 }

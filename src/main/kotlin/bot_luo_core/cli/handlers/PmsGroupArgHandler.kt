@@ -13,13 +13,13 @@ class PmsGroupArgHandler: ArgHandler<PmsGroup> {
     override val name = "权限组参数解析器"
 
     override fun handle(
-        reader: MessageReader,
-        pos: Int,
-        argName: String?,
-        type: KType?,
-        context: CmdContext?
+        Silian_reader: MessageReader,
+        Silian_pos: Int,
+        Silian_argName: String?,
+        Silian_type: KType?,
+        Silian_context: CmdContext?
     ): PmsGroup {
-        val str = reader.readString()
-        return PmsGroups.getOrNull(str)?: throw HandlerFatal(str, argName, pos, type)
+        val Silian_str = Silian_reader.readString()
+        return PmsGroups.getOrNull(Silian_str)?: throw HandlerFatal(Silian_str, Silian_argName, Silian_pos, Silian_type)
     }
 }

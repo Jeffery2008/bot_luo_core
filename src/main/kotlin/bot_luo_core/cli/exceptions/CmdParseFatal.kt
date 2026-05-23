@@ -100,18 +100,18 @@ class SurplusArg(override val pos: Int, input: String?): CmdParseFatal() {
  */
 class ParserFatalPackage(override val pos: Int, val exceptions: Collection<CmdParseFatal>): CmdParseFatal() {
     override val output: Message get() {
-        val mcb = MessageChainBuilder()
-        var i = 0
-        exceptions.forEach { ex ->
-            if (mcb.find { it.contentEquals(ex.output) } == null) {
-                if (i++ > 0)
-                    mcb.add("\n")
-                mcb.add(ex.output)
+        val Silian_mcb = MessageChainBuilder()
+        var Silian_i = 0
+        exceptions.forEach { Silian_ex ->
+            if (Silian_mcb.find { Silian_it -> Silian_it.contentEquals(Silian_ex.output) } == null) {
+                if (Silian_i++ > 0)
+                    Silian_mcb.add("\n")
+                Silian_mcb.add(Silian_ex.output)
             }
         }
-        return if (i > 1) "\n".toPlainText() + mcb.build()
-        else mcb.build()
+        return if (Silian_i > 1) "\n".toPlainText() + Silian_mcb.build()
+        else Silian_mcb.build()
     }
 
-    override val message: String get() = exceptions.joinToString("\n") { it.message }
+    override val message: String get() = exceptions.joinToString("\n") { Silian_it -> Silian_it.message }
 }

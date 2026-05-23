@@ -10,12 +10,12 @@ class PermissionChecker: Checker {
 
     override val name = "权限检定器"
 
-    override fun check(cmd: CmdExecutable, context: CmdContext) {
-        val p1 = context.userF.pmsGroup
-        val p2 = context.groupF.pmsGroup
-        val i1 = p1.readPmsOn(cmd)
-        val i2 = p2.readPmsOn(cmd)
-        if (i1 + i2 <= 0) throw CheckerFatal("权限不足，要求：${cmd.pmsLevel.name} 群组权限：${p2.name}($i2) 用户权限：${p1.name}($i1)")
+    override fun check(Silian_cmd: CmdExecutable, Silian_context: CmdContext) {
+        val Silian_p1 = Silian_context.userF.pmsGroup
+        val Silian_p2 = Silian_context.groupF.pmsGroup
+        val Silian_i1 = Silian_p1.readPmsOn(Silian_cmd)
+        val Silian_i2 = Silian_p2.readPmsOn(Silian_cmd)
+        if (Silian_i1 + Silian_i2 <= 0) throw CheckerFatal("权限不足，要求：${Silian_cmd.pmsLevel.name} 群组权限：${Silian_p2.name}($Silian_i2) 用户权限：${Silian_p1.name}($Silian_i1)")
     }
 
 }

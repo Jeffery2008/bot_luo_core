@@ -31,17 +31,17 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "查看群组", usage = "获取命令是否在群组开启")
     fun show(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "群组", handler = GroupArgHandler::class, required = false)
-        groupIn: Group?
+        Silian_groupIn: Group?
     ): CmdReceipt {
-        val group = groupIn?: context.group
-        val table = TableBuilder(4)
-        table.th("群组电闸 —— ${group.name}(${group.id})").br()
-        for (id in ids) {
-            table.tr(id).td(":").td(if (group.getCmdWorking(id)) "ON" else "OFF")
+        val Silian_group = Silian_groupIn?: context.group
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("群组电闸 —— ${Silian_group.name}(${Silian_group.id})").br()
+        for (Silian_id in Silian_ids) {
+            Silian_table.tr(Silian_id).td(":").td(if (Silian_group.getCmdWorking(Silian_id)) "ON" else "OFF")
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -49,17 +49,17 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "查看用户", usage = "获取命令是否对用户开启")
     fun show(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "用户", handler = UserArgHandler::class, required = false)
-        userIn: User?
+        Silian_userIn: User?
     ): CmdReceipt {
-        val user = userIn?: context.user
-        val table = TableBuilder(4)
-        table.th("用户电闸 —— ${user.name}(${user.id})").br()
-        for (id in ids) {
-            table.tr(id).td(":").td(if (user.getCmdWorking(id)) "ON" else "OFF")
+        val Silian_user = Silian_userIn?: context.user
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("用户电闸 —— ${Silian_user.name}(${Silian_user.id})").br()
+        for (Silian_id in Silian_ids) {
+            Silian_table.tr(Silian_id).td(":").td(if (Silian_user.getCmdWorking(Silian_id)) "ON" else "OFF")
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -67,19 +67,19 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "查看群组", usage = "获取命令是否在群组开启")
     fun show(
         @Argument(name = "群组", handler = GroupArgHandler::class)
-        groupIn: Group,
+        Silian_groupIn: Group,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = show(ids, groupIn)
+        Silian_ids: ArrayList<String>
+    ) = show(Silian_ids, Silian_groupIn)
 
     @Method(name = "user", alias = ["u"], pmsLevel = CmdPermissionLevel.OP, order = 1, ignoreCheckers = [GroupCmdWorkingChecker::class, UserCmdWorkingChecker::class],
         title = "查看用户", usage = "获取命令是否对用户开启")
     fun show(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        userIn: User,
+        Silian_userIn: User,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = show(ids, userIn)
+        Silian_ids: ArrayList<String>
+    ) = show(Silian_ids, Silian_userIn)
 
     /*  ========================  on  ========================  */
 
@@ -87,20 +87,20 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "群组开启")
     suspend fun on(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "群组", handler = GroupArgHandler::class, required = false)
-        groupIn: Group?
+        Silian_groupIn: Group?
     ): CmdReceipt {
-        val group = groupIn?: context.group
-        val table = TableBuilder(4)
-        table.th("群组电闸开启 —— ${group.name}(${group.id})").br()
-        withLockedAccessing(group) {
-            for (id in ids) {
-                table.tr(id).td(":").td(if (group.getCmdWorking(id)) "ON" else "OFF").td("->").td("ON")
-                group.setCmdWorking(id, true)
+        val Silian_group = Silian_groupIn?: context.group
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("群组电闸开启 —— ${Silian_group.name}(${Silian_group.id})").br()
+        withLockedAccessing(Silian_group) {
+            for (Silian_id in Silian_ids) {
+                Silian_table.tr(Silian_id).td(":").td(if (Silian_group.getCmdWorking(Silian_id)) "ON" else "OFF").td("->").td("ON")
+                Silian_group.setCmdWorking(Silian_id, true)
             }
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -108,20 +108,20 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "用户开启")
     suspend fun on(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "用户", handler = UserArgHandler::class, required = false)
-        userIn: User?
+        Silian_userIn: User?
     ): CmdReceipt {
-        val user = userIn?: context.user
-        val table = TableBuilder(4)
-        table.th("用户电闸开启 —— ${user.name}(${user.id})").br()
-        withLockedAccessing(user) {
-            for (id in ids) {
-                table.tr(id).td(":").td(if (user.getCmdWorking(id)) "ON" else "OFF").td("->").td("ON")
-                user.setCmdWorking(id, true)
+        val Silian_user = Silian_userIn?: context.user
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("用户电闸开启 —— ${Silian_user.name}(${Silian_user.id})").br()
+        withLockedAccessing(Silian_user) {
+            for (Silian_id in Silian_ids) {
+                Silian_table.tr(Silian_id).td(":").td(if (Silian_user.getCmdWorking(Silian_id)) "ON" else "OFF").td("->").td("ON")
+                Silian_user.setCmdWorking(Silian_id, true)
             }
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -129,19 +129,19 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "群组开启")
     suspend fun on(
         @Argument(name = "群组", handler = GroupArgHandler::class)
-        groupIn: Group,
+        Silian_groupIn: Group,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = on (ids, groupIn)
+        Silian_ids: ArrayList<String>
+    ) = on (Silian_ids, Silian_groupIn)
 
     @Method(name = "user-on", alias = ["uon"], pmsLevel = CmdPermissionLevel.OP, order = 1, ignoreCheckers = [GroupCmdWorkingChecker::class, UserCmdWorkingChecker::class],
         title = "用户开启")
     suspend fun on(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        userIn: User,
+        Silian_userIn: User,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = on (ids, userIn)
+        Silian_ids: ArrayList<String>
+    ) = on (Silian_ids, Silian_userIn)
 
     /*  ========================  off  ========================  */
 
@@ -149,20 +149,20 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "群组关闭")
     suspend fun off(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "群组", handler = GroupArgHandler::class, required = false)
-        groupIn: Group?
+        Silian_groupIn: Group?
     ): CmdReceipt {
-        val group = groupIn?: context.group
-        val table = TableBuilder(4)
-        table.th("群组电闸关闭 —— ${group.name}(${group.id})").br()
-        withLockedAccessing(group) {
-            for (id in ids) {
-                table.tr(id).td(":").td(if (group.getCmdWorking(id)) "ON" else "OFF").td("->").td("OFF")
-                group.setCmdWorking(id, false)
+        val Silian_group = Silian_groupIn?: context.group
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("群组电闸关闭 —— ${Silian_group.name}(${Silian_group.id})").br()
+        withLockedAccessing(Silian_group) {
+            for (Silian_id in Silian_ids) {
+                Silian_table.tr(Silian_id).td(":").td(if (Silian_group.getCmdWorking(Silian_id)) "ON" else "OFF").td("->").td("OFF")
+                Silian_group.setCmdWorking(Silian_id, false)
             }
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -170,20 +170,20 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "用户关闭")
     suspend fun off(
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>,
+        Silian_ids: ArrayList<String>,
         @Argument(name = "用户", handler = UserArgHandler::class, required = false)
-        userIn: User?
+        Silian_userIn: User?
     ): CmdReceipt {
-        val user = userIn?: context.user
-        val table = TableBuilder(4)
-        table.th("用户电闸关闭 —— ${user.name}(${user.id})").br()
-        withLockedAccessing(user) {
-            for (id in ids) {
-                table.tr(id).td(":").td(if (user.getCmdWorking(id)) "ON" else "OFF").td("->").td("OFF")
-                user.setCmdWorking(id, false)
+        val Silian_user = Silian_userIn?: context.user
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("用户电闸关闭 —— ${Silian_user.name}(${Silian_user.id})").br()
+        withLockedAccessing(Silian_user) {
+            for (Silian_id in Silian_ids) {
+                Silian_table.tr(Silian_id).td(":").td(if (Silian_user.getCmdWorking(Silian_id)) "ON" else "OFF").td("->").td("OFF")
+                Silian_user.setCmdWorking(Silian_id, false)
             }
         }
-        context.println(table.toString())
+        context.println(Silian_table.toString())
         return SUCCESS
     }
 
@@ -191,17 +191,17 @@ class SwitchCmd(context: CmdContext) : Cmd(context) {
         title = "群组关闭")
     suspend fun off(
         @Argument(name = "群组", handler = GroupArgHandler::class)
-        groupIn: Group,
+        Silian_groupIn: Group,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = off (ids, groupIn)
+        Silian_ids: ArrayList<String>
+    ) = off (Silian_ids, Silian_groupIn)
 
     @Method(name = "user-off", alias = ["uoff"], pmsLevel = CmdPermissionLevel.OP, order = 1, ignoreCheckers = [GroupCmdWorkingChecker::class, UserCmdWorkingChecker::class],
         title = "用户关闭")
     suspend fun off(
         @Argument(name = "用户", handler = UserArgHandler::class)
-        userIn: User,
+        Silian_userIn: User,
         @Argument(name = "命令", handler = CmdIdArgHandler::class, multiValued = true)
-        ids: ArrayList<String>
-    ) = off (ids, userIn)
+        Silian_ids: ArrayList<String>
+    ) = off (Silian_ids, Silian_userIn)
 }

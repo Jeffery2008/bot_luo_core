@@ -44,16 +44,16 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
 
     @Method(name = "", alias = ["list","l"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun list (): CmdReceipt {
-        val table = TableBuilder(4)
-        table.th("时刻表 ——")
-        table.tr("序号").td("时刻").td("周期").td("命令").br()
+        val Silian_table = TableBuilder(4)
+        Silian_table.th("时刻表 ——")
+        Silian_table.tr("序号").td("时刻").td("周期").td("命令").br()
         withLockedAccessing(Schedule) {
-            for (i in Schedule.element) {
-                val item = GSON.fromJson<ScheduleEvent>(i, typeToken<ScheduleEvent>())
-                table.tr(item.id).td(item.time relativeToE context.time).td(Time.formatSpan(item.cycle)).td(item.cmd.miraiCodeContent.limitMid(40))
+            for (Silian_i in Schedule.element) {
+                val Silian_item = GSON.fromJson<ScheduleEvent>(Silian_i, typeToken<ScheduleEvent>())
+                Silian_table.tr(Silian_item.id).td(Silian_item.time relativeToE context.time).td(Time.formatSpan(Silian_item.cycle)).td(Silian_item.cmd.miraiCodeContent.limitMid(40))
             }
         }
-        context.print(table.toString())
+        context.print(Silian_table.toString())
         return SUCCESS
     }
 
@@ -62,20 +62,20 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "get", alias = ["g",""], pmsLevel = CmdPermissionLevel.OP)
     suspend fun get(
         @Argument(name = "序号")
-        id: Int
+        Silian_id: Int
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val event = Schedule[id]
-            return if (event == null) {
-                context.print("不存在序号为 $id 的事件")
+            val Silian_event = Schedule[Silian_id]
+            return if (Silian_event == null) {
+                context.print("不存在序号为 $Silian_id 的事件")
                 FATAL
             } else {
-                context.withBackendBot { contact ->
-                    event.cmd = event.cmd.deserializeMiraiCode().uploadResource(contact).serializeToMiraiCode()
-                    val table = TableBuilder(4)
-                    table.th("时刻表 —— 事件($id)").br()
-                    genEventInTable(table, event)
-                    contact.sendMessageWithLog(table.toMessage())
+                context.withBackendBot { Silian_contact ->
+                    Silian_event.cmd = Silian_event.cmd.deserializeMiraiCode().uploadResource(Silian_contact).serializeToMiraiCode()
+                    val Silian_table = TableBuilder(4)
+                    Silian_table.th("时刻表 —— 事件($Silian_id)").br()
+                    genEventInTable(Silian_table, Silian_event)
+                    Silian_contact.sendMessageWithLog(Silian_table.toMessage())
                 }
                 SUCCESS
             }
@@ -87,28 +87,28 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "add", alias = ["a"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun add(
         @Argument(name = "时刻", handler = TimeArgHandler::class)
-        time: Long,
+        Silian_time: Long,
         @Argument(name = "周期", handler = TimeSpanArgHandler::class)
-        cycle: Long,
+        Silian_cycle: Long,
         @Argument(name = "命令", handler = GreedyMessageArgHandler::class)
-        cmd: MessageChain
+        Silian_cmd: MessageChain
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val newId = Schedule.newId()
-            cmd.downloadResource()
-            val event = ScheduleEvent (
-                newId,
+            val Silian_newId = Schedule.newId()
+            Silian_cmd.downloadResource()
+            val Silian_event = ScheduleEvent (
+                Silian_newId,
                 context.user.id,
                 context.group.id,
-                time,
-                cycle,
-                cmd.serializeToMiraiCode()
+                Silian_time,
+                Silian_cycle,
+                Silian_cmd.serializeToMiraiCode()
                     )
-            Schedule.addObj(event)
-            val table = TableBuilder(4)
-            table.th("时刻表添加 —— 事件($newId)").br()
-            genEventInTable(table, event)
-            context.print(table.toMessage())
+            Schedule.addObj(Silian_event)
+            val Silian_table = TableBuilder(4)
+            Silian_table.th("时刻表添加 —— 事件($Silian_newId)").br()
+            genEventInTable(Silian_table, Silian_event)
+            context.print(Silian_table.toMessage())
             return SUCCESS
         }
     }
@@ -118,20 +118,20 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "remove", alias = ["r"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun remove(
         @Argument(name = "序号")
-        id: Int
+        Silian_id: Int
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val event = Schedule.removeId(id)
-            if (event == null) {
-                context.print("不存在序号为 $id 的事件")
+            val Silian_event = Schedule.removeId(Silian_id)
+            if (Silian_event == null) {
+                context.print("不存在序号为 $Silian_id 的事件")
                 return FATAL
             }
-            val table = TableBuilder(4)
-            table.th("时刻表移除 —— 事件($id)").br()
-            context.withBackendBot { contact ->
-                event.cmd = event.cmd.deserializeMiraiCode().uploadResource(contact).serializeToMiraiCode()
-                genEventInTable(table, event)
-                contact.sendMessageWithLog(table.toMessage())
+            val Silian_table = TableBuilder(4)
+            Silian_table.th("时刻表移除 —— 事件($Silian_id)").br()
+            context.withBackendBot { Silian_contact ->
+                Silian_event.cmd = Silian_event.cmd.deserializeMiraiCode().uploadResource(Silian_contact).serializeToMiraiCode()
+                genEventInTable(Silian_table, Silian_event)
+                Silian_contact.sendMessageWithLog(Silian_table.toMessage())
             }
             return SUCCESS
         }
@@ -142,31 +142,31 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "modify", alias = ["m"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun modifyTime(
         @Argument(name = "序号")
-        id: Int,
+        Silian_id: Int,
         @Suppress("UNUSED_PARAMETER")
         @Argument(name = "time", literal = true)
-        ignore: Any,
+        Silian_ignore: Any,
         @Argument(name = "时刻", handler = TimeArgHandler::class)
-        time: Long
+        Silian_time: Long
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val event = Schedule[id]
-            if (event == null) {
-                context.print("不存在序号为 $id 的事件")
+            val Silian_event = Schedule[Silian_id]
+            if (Silian_event == null) {
+                context.print("不存在序号为 $Silian_id 的事件")
                 return FATAL
             }
-            val table = TableBuilder(4)
-            table.th("时刻表修改 —— 事件($id)[时刻]").br()
-            table.p(Time.format(event.time)).sp().p("->").sp().p(Time.format(time)).br()
-            event.time = time
-            event.user = context.user.id
-            event.group = context.group.id
-            context.withBackendBot { contact ->
-                event.cmd.deserializeMiraiCode().uploadResource(contact)
-                genEventInTable(table, event)
-                contact.sendMessageWithLog(table.toMessage())
+            val Silian_table = TableBuilder(4)
+            Silian_table.th("时刻表修改 —— 事件($Silian_id)[时刻]").br()
+            Silian_table.p(Time.format(Silian_event.time)).sp().p("->").sp().p(Time.format(Silian_time)).br()
+            Silian_event.time = Silian_time
+            Silian_event.user = context.user.id
+            Silian_event.group = context.group.id
+            context.withBackendBot { Silian_contact ->
+                Silian_event.cmd.deserializeMiraiCode().uploadResource(Silian_contact)
+                genEventInTable(Silian_table, Silian_event)
+                Silian_contact.sendMessageWithLog(Silian_table.toMessage())
             }
-            Schedule.set(event)
+            Schedule.set(Silian_event)
             return SUCCESS
         }
     }
@@ -174,31 +174,31 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "modify", alias = ["m"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun modifyCycle(
         @Argument(name = "序号")
-        id: Int,
+        Silian_id: Int,
         @Suppress("UNUSED_PARAMETER")
         @Argument(name = "cycle", literal = true)
-        ignore: Any,
+        Silian_ignore: Any,
         @Argument(name = "周期", handler = TimeSpanArgHandler::class)
-        cycle: Long
+        Silian_cycle: Long
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val event = Schedule[id]
-            if (event == null) {
-                context.print("不存在序号为 $id 的事件")
+            val Silian_event = Schedule[Silian_id]
+            if (Silian_event == null) {
+                context.print("不存在序号为 $Silian_id 的事件")
                 return FATAL
             }
-            val table = TableBuilder(4)
-            table.th("时刻表修改 —— 事件($id)[周期]").br()
-            table.p(Time.formatSpan(event.cycle)).sp().p("->").sp().p(Time.formatSpan(cycle)).br()
-            event.cycle = cycle
-            event.user = context.user.id
-            event.group = context.group.id
-            context.withBackendBot { contact ->
-                event.cmd.deserializeMiraiCode().uploadResource(contact)
-                genEventInTable(table, event)
-                contact.sendMessageWithLog(table.toMessage())
+            val Silian_table = TableBuilder(4)
+            Silian_table.th("时刻表修改 —— 事件($Silian_id)[周期]").br()
+            Silian_table.p(Time.formatSpan(Silian_event.cycle)).sp().p("->").sp().p(Time.formatSpan(Silian_cycle)).br()
+            Silian_event.cycle = Silian_cycle
+            Silian_event.user = context.user.id
+            Silian_event.group = context.group.id
+            context.withBackendBot { Silian_contact ->
+                Silian_event.cmd.deserializeMiraiCode().uploadResource(Silian_contact)
+                genEventInTable(Silian_table, Silian_event)
+                Silian_contact.sendMessageWithLog(Silian_table.toMessage())
             }
-            Schedule.set(event)
+            Schedule.set(Silian_event)
             return SUCCESS
         }
     }
@@ -206,42 +206,42 @@ class ScheduleCmd(context: CmdContext) : Cmd(context) {
     @Method(name = "modify", alias = ["m"], pmsLevel = CmdPermissionLevel.OP)
     suspend fun modifyCmd(
         @Argument(name = "序号")
-        id: Int,
+        Silian_id: Int,
         @Suppress("UNUSED_PARAMETER")
         @Argument(name = "cmd", literal = true)
-        ignore: Any,
+        Silian_ignore: Any,
         @Argument(name = "命令", handler = GreedyMessageArgHandler::class)
-        cmd: MessageChain
+        Silian_cmd: MessageChain
     ): CmdReceipt {
         withLockedAccessing(Schedule) {
-            val event = Schedule[id]
-            if (event == null) {
-                context.print("不存在序号为 $id 的事件")
+            val Silian_event = Schedule[Silian_id]
+            if (Silian_event == null) {
+                context.print("不存在序号为 $Silian_id 的事件")
                 return FATAL
             }
-            val table = TableBuilder(4)
-            table.th("时刻表修改 —— 事件($id)[时刻]").br()
-            event.user = context.user.id
-            event.group = context.group.id
-            cmd.downloadResource()
-            context.withBackendBot { contact ->
-                val cmdRaw = event.cmd.deserializeMiraiCode()
-                val cmdOld = cmdRaw.uploadResource(contact)
-                table.p(cmdOld).br().p("->").br().p(cmd).br()
-                event.cmd = cmd.serializeToMiraiCode()
-                genEventInTable(table, event)
-                contact.sendMessageWithLog(table.toMessage())
-                cmdRaw.deleteResourceIfNeeded()
+            val Silian_table = TableBuilder(4)
+            Silian_table.th("时刻表修改 —— 事件($Silian_id)[时刻]").br()
+            Silian_event.user = context.user.id
+            Silian_event.group = context.group.id
+            Silian_cmd.downloadResource()
+            context.withBackendBot { Silian_contact ->
+                val Silian_cmdRaw = Silian_event.cmd.deserializeMiraiCode()
+                val Silian_cmdOld = Silian_cmdRaw.uploadResource(Silian_contact)
+                Silian_table.p(Silian_cmdOld).br().p("->").br().p(Silian_cmd).br()
+                Silian_event.cmd = Silian_cmd.serializeToMiraiCode()
+                genEventInTable(Silian_table, Silian_event)
+                Silian_contact.sendMessageWithLog(Silian_table.toMessage())
+                Silian_cmdRaw.deleteResourceIfNeeded()
             }
             return SUCCESS
         }
     }
 
-    fun genEventInTable(table: TableBuilder, event: ScheduleEvent) {
-        table.tr("群组：").td(event.group)
-        table.tr("用户：").td(event.user)
-        table.tr("时刻：").td(Time.format(event.time) + "  " + (event.time relativeToE context.time))
-        table.tr("周期：").td(Time.formatSpan(event.cycle))
-        table.p("命令：").sp().p(event.cmd.deserializeMiraiCode())
+    fun genEventInTable(Silian_table: TableBuilder, Silian_event: ScheduleEvent) {
+        Silian_table.tr("群组：").td(Silian_event.group)
+        Silian_table.tr("用户：").td(Silian_event.user)
+        Silian_table.tr("时刻：").td(Time.format(Silian_event.time) + "  " + (Silian_event.time relativeToE context.time))
+        Silian_table.tr("周期：").td(Time.formatSpan(Silian_event.cycle))
+        Silian_table.p("命令：").sp().p(Silian_event.cmd.deserializeMiraiCode())
     }
 }

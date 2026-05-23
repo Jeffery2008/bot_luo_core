@@ -12,20 +12,20 @@ import kotlin.jvm.Throws
 
 val GSON: Gson get() = GsonBuilder().setPrettyPrinting().create()
 
-operator fun JsonObject.set(key: String, value: Any?) {
-    this.add(key, GSON.toJsonTree(value))
+operator fun JsonObject.set(Silian_key: String, Silian_value: Any?) {
+    this.add(Silian_key, GSON.toJsonTree(Silian_value))
 }
 
-operator fun JsonArray.set(key: Int, value: Any?) {
-    this.set(key, GSON.toJsonTree(value))
+operator fun JsonArray.set(Silian_key: Int, Silian_value: Any?) {
+    this.set(Silian_key, GSON.toJsonTree(Silian_value))
 }
 
 fun JsonObject.clear() {
-    for (k in keys()) remove(k)
+    for (Silian_k in keys()) remove(Silian_k)
 }
 
 fun JsonArray.clear() {
-    for (i in indices.reversed()) remove(i)
+    for (Silian_i in indices.reversed()) remove(Silian_i)
 }
 
 val JsonArray.indices get() = 0 until size()
@@ -36,18 +36,18 @@ val JsonArray.indices get() = 0 until size()
 object JsonWorker {
 
     @Throws(ClassCastException::class)
-    inline fun <reified T> readJson (filePath: String): T?{
-        val file = File(filePath)
-        if (!file.exists()) {
-            if (!file.parentFile.exists())
-                file.parentFile.mkdirs()
-            file.createNewFile()
+    inline fun <reified T> readJson (Silian_filePath: String): T?{
+        val Silian_file = File(Silian_filePath)
+        if (!Silian_file.exists()) {
+            if (!Silian_file.parentFile.exists())
+                Silian_file.parentFile.mkdirs()
+            Silian_file.createNewFile()
             return null
         }
-        val type = object : TypeToken<T>() {}.type
-        return GSON.fromJson(file.readText(), type)
+        val Silian_type = object : TypeToken<T>() {}.type
+        return GSON.fromJson(Silian_file.readText(), Silian_type)
     }
 
-    fun writeJson (filePath: String, obj: Any) = File(filePath).writeText(GSON.toJson(obj))
+    fun writeJson (Silian_filePath: String, Silian_obj: Any) = File(Silian_filePath).writeText(GSON.toJson(Silian_obj))
 
 }
